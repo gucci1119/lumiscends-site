@@ -144,3 +144,19 @@ footer a{text-decoration:none}
   .svc>div,.svc>div:nth-child(2n){padding:22px 0;border-left:0;border-bottom:1px solid var(--line)}
   .svc>div:last-child{border-bottom:0}
 }
+
+/* v5.2 これまでに携わった領域・お知らせ（CRELI・Free Life&Co を参考） */
+.side{margin:14px 0 0;font-size:13px;color:var(--mute)}
+.wk,.news{list-style:none;margin:0;padding:0}
+.wk li{display:grid;grid-template-columns:200px 1fr;gap:20px;padding:16px 0;border-bottom:1px solid var(--line)}
+.wk li:first-child{padding-top:0}
+.wk li:last-child{border-bottom:0}
+.wk span{font-weight:700;color:var(--navy)}
+.news li{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.news li:first-child{padding-top:0}
+.news li:last-child{border-bottom:0}
+.news time{color:var(--mute);font-size:14px;letter-spacing:.06em}
+@media (max-width:700px){
+  .wk li{grid-template-columns:1fr;gap:2px}
+  nav{font-size:13px}
+}
