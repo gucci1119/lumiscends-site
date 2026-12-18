@@ -22,7 +22,7 @@ def page(title, desc, body, path=""):
 <body>
 <header><div class="w">
   <a class="logo" href="./"><img src="assets/mark.svg" alt=""><span>ルミセンズ合同会社</span></a>
-  <nav><a href="./#work">事業内容</a><a href="./#company">会社概要</a><a href="./#contact">お問い合わせ</a></nav>
+  <nav><a href="./#work">事業内容</a><a href="./#price">進め方と料金</a><a href="./#faq">よくある質問</a><a href="./#company">会社概要</a><a href="./#contact">お問い合わせ</a></nav>
 </div></header>
 {body}
 <footer><div class="w"><span>© 2026 ルミセンズ合同会社</span><a href="privacy.html">個人情報の取り扱い</a></div></footer>
@@ -35,7 +35,20 @@ INDEX = page("ルミセンズ合同会社", "業務の整理と AI の導入を�
 <div class="lead"><div class="w">
   <h1><span class="nb">業務の整理と、</span><span class="nb">AI の導入を、</span><br><span class="nb">小さい規模から</span><span class="nb">お受けしています。</span></h1>
   <p>ルミセンズ合同会社は、プロジェクトの進行管理と、業務の仕組みづくりを手伝う会社です。</p>
+  <p class="cta"><a class="btn" href="mailto:{MAIL}?subject=%E7%84%A1%E6%96%99%E7%9B%B8%E8%AB%87%E3%81%AE%E3%81%94%E4%BE%9D%E9%A0%BC">無料相談（30分）を申し込む</a></p>
 </div></div>
+
+<section><div class="w row">
+  <h2>こんなご相談に</h2>
+  <div>
+    <ul class="checks">
+      <li>毎月の集計や転記に、何時間もかかっている</li>
+      <li>担当の人が休むと、回らなくなる仕事がある</li>
+      <li>AI を使ってみたいが、どの仕事から始めればよいか分からない</li>
+      <li>外注したいが、手順がまとまっていない</li>
+    </ul>
+  </div>
+</div></section>
 
 <section id="work"><div class="w row">
   <h2>事業内容</h2>
@@ -44,6 +57,42 @@ INDEX = page("ルミセンズ合同会社", "業務の整理と AI の導入を�
       <li><h3>プロジェクトの推進（PMO）</h3><p>新規事業やシステム導入のプロジェクトで、工程と課題の管理、会議の進行、関係者との調整を受け持ちます。</p></li>
       <li><h3>業務の整理と手順書づくり</h3><p>受発注・顧客対応・集計など、毎日くり返す仕事の流れを書き出し、手順と担当を決め直します。外注に出せる形まで整えます。</p></li>
       <li><h3>AI・自動化の導入</h3><p>生成 AI、スプレッドシート、GAS、各種 API を組み合わせて、転記や集計などの手作業を減らします。小さく試してから広げます。</p></li>
+    </ul>
+  </div>
+</div></section>
+
+<section id="price"><div class="w row">
+  <h2>進め方と料金</h2>
+  <div>
+    <ol class="steps">
+      <li><div class="sh"><h3>無料相談</h3><span class="yen">0円・30分</span></div><p>いまの仕事の流れと、困っていることをお聞きします。オンラインで行います。</p></li>
+      <li><div class="sh"><h3>1か月のお試し</h3><span class="yen">10万円〜</span></div><p>聞き取り（2回）→ 仕事の流れを図にする → 減らせる所の一覧 → そのうち1つを、実際に動く形にしてお渡しします。</p></li>
+      <li><div class="sh"><h3>月額の伴走</h3><span class="yen">月5万円〜</span></div><p>動かした仕組みの見回り、小さな改善、手順書の更新を続けます。月に1回、何がどれだけ減ったかをご報告します。</p></li>
+    </ol>
+    <p class="note">金額は税別です。生成 AI などのツールの利用料は別にかかります。プロジェクトの進行管理（PMO）は、内容に合わせてお見積りします。</p>
+  </div>
+</div></section>
+
+<section><div class="w row">
+  <h2>お受けすること</h2>
+  <div>
+    <table class="scope">
+      <tr><th>お受けします</th><td>仕事の流れの書き出しと手順書づくり／スプレッドシート・GAS・API での自動化／生成 AI の使い方の型づくりと社内での説明／外注に出すための準備</td></tr>
+      <tr><th>お受けしません</th><td>大きなシステム開発の一括請負／常駐での作業</td></tr>
+    </table>
+    <p class="note">いまお使いの道具（Google Workspace・Excel など）を優先して使い、新しいツールを増やしすぎないようにします。</p>
+  </div>
+</div></section>
+
+<section><div class="w row">
+  <h2>自社での実践</h2>
+  <div>
+    <p>代表は自ら越境 EC の事業を運営し、毎日の仕事を次のように仕組みにしてきました。お客様に提案するのは、自社で使って効果を確かめたやり方です。</p>
+    <ul class="checks">
+      <li>注文・入金の情報を集めて、利益の表へ自動で転記</li>
+      <li>商品の登録を、決めた手順に沿って自動化</li>
+      <li>お客様への返信を AI が下書きし、人が確かめて送る形に</li>
+      <li>発送やお客様対応を手順書にして、外注に任せられる形に</li>
     </ul>
   </div>
 </div></section>
@@ -70,10 +119,22 @@ INDEX = page("ルミセンズ合同会社", "業務の整理と AI の導入を�
   </div>
 </div></section>
 
+<section id="faq"><div class="w row">
+  <h2>よくある質問</h2>
+  <div>
+    <dl class="faq">
+      <dt>小さい会社や個人事業でも頼めますか。</dt><dd>はい。1つの仕事から、小さく始められます。</dd>
+      <dt>打合せはどのように行いますか。</dt><dd>オンラインが中心です。日時はご相談のうえ決めます。夕方以降や土曜日も承ります。</dd>
+      <dt>社内の情報の扱いが心配です。</dt><dd>必要に応じて秘密保持契約を結びます。AI に入れてよい情報の決まりづくりからお手伝いします。</dd>
+      <dt>月額の伴走だけをお願いできますか。</dt><dd>はじめに、いまの仕事の流れを知るためのお試しをお願いしています。</dd>
+    </dl>
+  </div>
+</div></section>
+
 <section id="contact"><div class="w row">
   <h2>お問い合わせ</h2>
   <div>
-    <p>ご相談・お見積りはメールでお寄せください。</p>
+    <p>ご相談・お見積りはメールでお寄せください。会社名、お困りの仕事、ご希望の日時をお書きいただくと、話が早く進みます。</p>
     <p><a class="mail" href="mailto:{MAIL}">{MAIL}</a></p>
     <p class="note">いただいた情報は、お問い合わせへの回答のためにだけ使います（<a href="privacy.html">個人情報の取り扱い</a>）。</p>
   </div>
