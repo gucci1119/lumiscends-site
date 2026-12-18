@@ -1,5 +1,5 @@
-/* ルミセンズ合同会社 v4：ロゴの紺と金・温かい生成り色の地（Greenlap・Kanau Tech を参考） */
-:root{--navy:#142642;--navy2:#1d3459;--gold:#E8B03A;--gold-soft:#fbf1da;--ink:#1f2633;--sub:#5d6573;--paper:#f7f5f0;--line:#e4e0d6}
+/* ルミセンズ合同会社 v4.1：白地・アクセントはロゴの紺だけ（黄色は使わない）・カード型（Greenlap・Kanau Tech を参考） */
+:root{--navy:#142642;--navy2:#1d3459;--gold:#142642;--gold-soft:#eef2f8;--ink:#1f2633;--sub:#5d6573;--paper:#fff;--line:#e3e6ec}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{margin:0;background:#fff;color:var(--ink);font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",sans-serif;font-size:15.5px;line-height:1.95;letter-spacing:.03em;-webkit-font-smoothing:antialiased}
@@ -103,6 +103,31 @@ footer a{text-decoration:none}
 .doc{max-width:820px}
 .doc h2{font-size:15px;margin:36px 0 6px;color:var(--navy)}
 .doc p,.doc li{color:#333}
+
+
+/* v4.1 白地に戻す（本人 12/19「やっぱ背景は白がいいんだよね」「紺に黄色がちょっと気に入らん」） */
+.lead{background:#fff;color:var(--ink);border-bottom:1px solid var(--line)}
+.lead::after{display:none}
+.lead p{color:var(--sub)}
+.eyebrow{color:var(--navy)!important;border-color:var(--navy)}
+.btn{background:var(--navy);color:#fff;box-shadow:none}
+.btn:hover{background:var(--navy2);filter:none}
+.cta-note{color:var(--sub)}
+.hero-img img{box-shadow:0 12px 30px rgba(20,38,66,.14)}
+main>section{border-bottom:1px solid var(--line)}
+.checks li{background:#f8f9fb}
+.checks li::before{background:var(--navy);color:#fff}
+.ic{color:#6b7a90}
+.steps li:nth-child(2){border:2px solid var(--navy)}
+.steps li:not(:last-child)::after{border-color:#9aa6b8}
+.scope th{background:#f3f5f9}
+.scope tr:last-child th{background:#f8f9fb}
+.faq dt::before{color:var(--navy)}
+section.dark{background:#fff!important;color:var(--ink)}
+section.dark .row>h2{color:var(--navy)}
+section.dark .row>div>p{color:var(--ink)}
+section.dark .note{color:var(--sub)!important}
+.mail{background:var(--navy);color:#fff!important}
 
 @media (max-width:860px){
   .hero{grid-template-columns:1fr;gap:36px}
