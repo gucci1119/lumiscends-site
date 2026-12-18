@@ -132,3 +132,15 @@ footer a{text-decoration:none}
   .contact h2{font-size:21px}
   .pc{display:none}
 }
+
+/* v5.1 IT 顧問を足して4つ＝2列×2段 */
+.svc{grid-template-columns:repeat(2,1fr)}
+.svc>div{padding:28px 32px 26px 0;border-bottom:1px solid var(--line)}
+.svc>div+div{padding-left:0;border-left:0}
+.svc>div:nth-child(2n){padding-left:32px;padding-right:0;border-left:1px solid var(--line)}
+.svc>div:nth-last-child(-n+2){border-bottom:0}
+@media (max-width:900px){
+  .svc{grid-template-columns:1fr}
+  .svc>div,.svc>div:nth-child(2n){padding:22px 0;border-left:0;border-bottom:1px solid var(--line)}
+  .svc>div:last-child{border-bottom:0}
+}
