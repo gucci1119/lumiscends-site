@@ -2,7 +2,7 @@
 # 使い方: python3 build.py
 import os
 D = os.path.dirname(os.path.abspath(__file__))
-MAIL = "ryoya.kawaguchi@lumiscends.com"
+MAIL = "info@lumiscends.com"
 ADDR = "〒104-0061 東京都中央区銀座一丁目12番4号 N&amp;E BLD. 7階"
 
 def page(title, desc, body, path=""):
