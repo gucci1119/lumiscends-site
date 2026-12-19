@@ -1,564 +1,223 @@
-/* ルミセンズ合同会社 v5：白地・差し色はロゴの紺だけ・型どおりの部品を減らした読み物の作り
-   （本人 12/19「背景は白がいい」「紺に黄色が気に入らん」「いかにもAIで作りました感」「もうちょい工夫できないかね」） */
-:root{--navy:#142642;--navy2:#21375c;--ink:#1f2633;--sub:#5d6573;--mute:#8a93a1;--line:#e3e6ec;--tint:#f4f6f9}
+/* ルミセンズ合同会社 HP v8.0（2026-12-19 作り直し）
+   色はロゴの2色だけ：紺 #142642・金 #E8B03A。地は白と生成り、濃い面は紺。
+   形の考え方：ロゴの「L」と「上がる段」。動きは一度だけ（段が上がる・ふわっと出る・数字が数える）。 */
+:root{
+  --ink:#142642; --ink-d:#0d1a2f; --ink-50:#eef1f6; --ink-100:#dde3ec; --ink-300:#8c9ab0;
+  --gold:#E8B03A; --gold-t:#8a5d06; --gold-50:#fbf4e3;
+  --txt:#1b2333; --sub:#5a6577; --line:#e2e5ea; --paper:#f7f5f0; --white:#fff;
+  --sans:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI","YuGothic","Meiryo",sans-serif;
+  --num:"Helvetica Neue","Arial",var(--sans);
+}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:#fff;color:var(--ink);font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",sans-serif;font-size:15.5px;line-height:1.95;letter-spacing:.03em;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--white);color:var(--txt);font-family:var(--sans);font-size:16px;line-height:1.9;letter-spacing:.02em;font-feature-settings:"palt" 0}
 a{color:inherit}
 img{max-width:100%;display:block}
-.w{max-width:1040px;margin:0 auto;padding:0 32px}
+.w{max-width:1120px;margin:0 auto;padding:0 32px}
 .nb{display:inline-block}
-.mincho,h1,h2{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif}
+h1,h2,h3{font-feature-settings:"palt";letter-spacing:.03em;word-break:auto-phrase;text-wrap:balance;margin:0}
+.pc{display:inline}
 
-/* 上の帯 */
-header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
-header .w{display:flex;justify-content:space-between;align-items:center;height:70px}
-.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+/* ヘッダー */
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .w{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;color:var(--ink);font-size:15px;letter-spacing:.06em}
 .logo img{width:26px;height:26px}
-.logo span{font-size:14px;font-weight:600;letter-spacing:.12em;color:var(--navy)}
-nav{display:flex;align-items:center;gap:24px;font-size:13.5px}
-nav a{text-decoration:none;color:var(--sub)}
-nav a:hover{color:var(--navy)}
-nav a.navcta{border:1px solid var(--navy);color:var(--navy);padding:6px 16px;border-radius:4px;font-weight:600}
-nav a.navcta:hover{background:var(--navy);color:#fff}
+nav{display:flex;align-items:center;gap:22px}
+nav a{text-decoration:none;font-size:13px;color:var(--txt);display:flex;flex-direction:column;align-items:center;line-height:1.3}
+nav a small{font-size:9.5px;color:var(--ink-300);letter-spacing:.12em;text-transform:uppercase}
+nav a:hover span{color:var(--gold-t)}
+nav .navcta{background:var(--ink);color:#fff;padding:9px 16px;border-radius:4px;font-weight:600}
+nav .navcta:hover{background:var(--ink-d)}
+
+/* ボタン */
+.btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;padding:15px 26px;border-radius:4px;box-shadow:inset 0 -3px 0 var(--gold);transition:background .2s}
+.btn:hover{background:var(--ink-d)}
+.btn-y{background:var(--gold);color:var(--ink);box-shadow:none}
+.btn-y:hover{background:#f0c25e}
+.tlink{font-weight:700;color:var(--ink);text-decoration:none;border-bottom:2px solid var(--gold);padding-bottom:2px}
+.tlink::after{content:" →"}
 
 /* 最初の帯 */
-.lead{padding:92px 0 96px;border-bottom:1px solid var(--line)}
-.hero{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
-.lead h1{font-weight:600;font-size:36px;line-height:1.7;letter-spacing:.06em;color:var(--navy);margin:0 0 26px}
-.lead p{margin:0;color:var(--sub)}
-.hero-fig{margin:0;padding:28px 26px 22px;border:1px solid var(--line);border-radius:6px;background:#fff}
-.cta{margin-top:34px!important}
-.btn{display:inline-block;background:var(--navy);color:#fff;padding:15px 32px;border-radius:4px;text-decoration:none;font-weight:600;font-size:15px;letter-spacing:.08em}
-.btn:hover{background:var(--navy2)}
-.cta-note{margin-top:12px!important;font-size:13px;color:var(--mute)!important}
+.lead{border-bottom:1px solid var(--line)}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;padding-top:88px;padding-bottom:88px}
+.eyebrow{display:inline-block;font-size:13px;font-weight:700;color:var(--gold-t);letter-spacing:.08em;margin:0 0 20px;padding-left:22px;position:relative}
+.eyebrow::before{content:"";position:absolute;left:0;top:50%;width:14px;height:3px;background:var(--gold)}
+h1{font-size:clamp(28px,3.4vw,46px);line-height:1.5;font-weight:800;color:var(--ink)}
+h1 .nb:last-child{background:linear-gradient(transparent 72%,var(--gold-50) 72%)}
+.lede{color:var(--sub);margin:24px 0 32px;max-width:34em}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:18px 28px;margin:0}
+.cta-note{font-size:13px;color:var(--sub);margin:16px 0 0}
+
+/* 段（ロゴの L と上がる段） */
+.stair{margin:0;border-left:6px solid var(--ink);border-bottom:6px solid var(--ink);padding:0 0 0 18px;position:relative}
+.stair figcaption{font-size:12px;font-weight:700;color:var(--sub);letter-spacing:.06em;margin:0 0 14px}
+.stair ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;align-items:end;height:300px}
+.stair li{height:calc(25% * var(--i));min-height:96px;background:var(--ink);color:#fff;padding:14px 12px;border-top:4px solid var(--gold);display:flex;flex-direction:column;justify-content:flex-start;transform-origin:bottom}
+.stair li:nth-child(1){background:var(--ink-100);color:var(--ink)}
+.stair li:nth-child(2){background:var(--ink-300);color:#fff}
+.stair li:nth-child(3){background:#3a4b69}
+.stair .n{font-family:var(--num);font-weight:700;font-size:13px;letter-spacing:.08em;opacity:.8}
+.stair b{font-size:16px;line-height:1.4;margin-top:2px}
+.stair small{font-size:11.5px;line-height:1.5;opacity:.85;margin-top:4px}
+
+/* 越境 EC の数字の帯（紺） */
+.facts{background:var(--ink);color:#fff;padding:52px 0}
+.facts-h{margin:0 0 18px;font-size:13px;font-weight:700;color:var(--gold);letter-spacing:.08em}
+.facts dl{margin:0;display:grid;grid-template-columns:repeat(3,1fr)}
+.facts dl>div{padding:0 28px;border-left:1px solid rgba(255,255,255,.18)}
+.facts dl>div:first-child{padding-left:0;border-left:0}
+.facts dt{font-size:13px;color:var(--ink-100)}
+.facts dd{margin:4px 0 0;font-family:var(--num);font-size:56px;font-weight:700;line-height:1.1;letter-spacing:0}
+.facts dd small{font-family:var(--sans);font-size:16px;color:var(--gold);font-weight:700;margin:0 4px}
 
 /* 節 */
-section{padding:92px 0;border-bottom:1px solid var(--line)}
-section h2{font-weight:600;font-size:26px;letter-spacing:.08em;color:var(--navy);margin:0 0 14px;line-height:1.6}
-.sub{color:var(--sub);margin:0 0 36px}
-.two{display:grid;grid-template-columns:240px 1fr;gap:48px}
-.two>div:first-child h2{margin:0}
+section{padding:104px 0}
+section.paper{background:var(--paper)}
+.sh{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.sh .no{font-family:var(--num);font-weight:700;font-size:14px;color:var(--ink);border-bottom:3px solid var(--gold);line-height:1.6}
+.sh .en{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-300);font-weight:600}
+h2{font-size:clamp(24px,2.6vw,34px);line-height:1.55;font-weight:800;color:var(--ink);margin-bottom:20px}
+.sub{color:var(--sub);margin:0 0 36px;max-width:46em}
+.note{font-size:13px;color:var(--sub);margin:20px 0 0}
+.two{display:grid;grid-template-columns:320px 1fr;gap:64px}
+.side{font-size:13px;color:var(--sub)}
 
-/* たとえば、こう変わります */
-.ba{border-top:2px solid var(--navy)}
-.ba-h,.ba-r{display:grid;grid-template-columns:1fr 1fr}
-.ba-h span{font-size:13px;font-weight:700;letter-spacing:.14em;padding:14px 22px;color:var(--mute)}
-.ba-h span:last-child{color:var(--navy);background:var(--tint)}
-.ba-r{border-top:1px solid var(--line)}
-.ba-r>div{padding:20px 22px;line-height:1.8}
-.ba-r>div:first-child{color:var(--sub)}
-.ba-r>div:last-child{background:var(--tint);color:var(--ink);position:relative}
-.ba-r>div:last-child::before{content:"→";position:absolute;left:-9px;top:20px;color:var(--navy);font-weight:700;background:#fff;line-height:1.8}
-.ba-r b{display:block;color:var(--ink);font-size:15px;margin-bottom:2px}
+/* 表（共通） */
+.tb{width:100%;border-collapse:collapse;font-size:15px;line-height:1.7;background:var(--white)}
+.tb thead th{background:var(--ink);color:#fff;font-size:13px;font-weight:700;text-align:left;padding:12px 18px;letter-spacing:.06em}
+.tb tbody th{text-align:left;font-weight:700;color:var(--ink);padding:18px;border-bottom:1px solid var(--line);white-space:nowrap;vertical-align:top}
+.tb td{padding:18px;border-bottom:1px solid var(--line);vertical-align:top}
+.tb tbody tr:hover{background:var(--ink-50)}
+.cmp td:first-of-type{color:var(--sub)}
+.cmp td:last-child{font-weight:700;color:var(--ink);background:var(--gold-50);border-left:3px solid var(--gold)}
+.cmp thead th:last-child{background:var(--gold);color:var(--ink)}
 
-/* お手伝いできること */
-.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:30px;border-top:1px solid var(--line)}
-.svc>div{padding:28px 28px 8px 0}
-.svc>div+div{padding-left:28px;border-left:1px solid var(--line)}
-.svc h3{font-size:17px;font-weight:700;color:var(--navy);margin:0 0 10px;line-height:1.6}
-.svc p{margin:0;color:#444;font-size:14.5px}
-.scope-line{margin:36px 0 0;padding-top:20px;border-top:1px solid var(--line);font-size:14px;color:var(--sub)}
-.scope-line b{color:var(--ink);margin-right:16px}
+/* お手伝い */
+.svc{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.svc>div{background:var(--white);padding:34px 34px 30px;position:relative}
+.svc .k{font-family:var(--num);font-weight:700;font-size:13px;color:var(--gold-t);letter-spacing:.1em}
+.svc h3{font-size:20px;color:var(--ink);margin:6px 0 12px}
+.svc p{margin:0;color:var(--sub);font-size:15px}
+.scope-line{margin:22px 0 0;font-size:14px;color:var(--sub)}
+.scope-line b{color:var(--ink);margin-right:14px}
 
-/* 進め方と料金（線でつなぐ） */
-.tl{list-style:none;margin:40px 0 28px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:36px;position:relative}
-.tl::before{content:"";position:absolute;left:6px;right:6px;top:6px;height:1px;background:var(--navy)}
-.tl li{position:relative;padding-top:30px}
-.tl li::before{content:"";position:absolute;left:0;top:0;width:13px;height:13px;border-radius:50%;background:#fff;border:2px solid var(--navy)}
-.tl li:nth-child(2)::before{background:var(--navy)}
-.tl-n{margin:0;font-size:12.5px;letter-spacing:.14em;color:var(--mute)}
-.tl h3{font-size:18px;font-weight:700;color:var(--navy);margin:2px 0 4px}
-.tl-y{margin:0 0 12px;font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;font-size:30px;font-weight:600;color:var(--navy);letter-spacing:.02em}
-.tl-y small{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;font-size:13px;color:var(--sub);margin-left:10px;font-weight:400}
-.tl li>p:last-child{margin:0;color:#444;font-size:14.5px}
-.note{color:var(--mute);font-size:13px;margin:0}
+/* 料金（段が上がる3枚） */
+.plan{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:end}
+.plan li{background:var(--white);border:1px solid var(--line);border-top:4px solid var(--ink);padding:28px 28px 26px;margin-top:calc((3 - var(--i)) * 28px)}
+
+.pl-n{margin:0;font-size:12px;font-weight:700;color:var(--ink-300);letter-spacing:.08em}
+.plan h3{font-size:20px;color:var(--ink);margin:6px 0 4px}
+.pl-y{margin:0 0 12px;font-family:var(--num);font-size:44px;font-weight:700;color:var(--ink);line-height:1.2}
+.pl-y small{font-family:var(--sans);font-size:14px;color:var(--sub);margin-left:4px;font-weight:600}
+.plan li>p:last-child{margin:0;font-size:14.5px;color:var(--sub)}
+
+/* 自社の越境 EC */
+.ec tbody th{min-width:12em}
+.own{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.own li{border-top:3px solid var(--ink);padding-top:14px;font-size:14.5px;color:var(--sub)}
+.own b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
+
+/* 経歴 */
+.wk{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.wk li{display:grid;grid-template-columns:200px 1fr;gap:24px;padding:20px 0;border-bottom:1px solid var(--line);font-size:15px}
+.wk span{font-weight:700;color:var(--ink)}
 
 /* 代表より */
-.name{margin:18px 0 0;font-size:17px;font-weight:700}
-.name small{display:block;font-size:12.5px;font-weight:400;color:var(--mute);letter-spacing:.1em}
-.msg p{margin:0 0 1.3em;max-width:640px}
-.msg p:last-child{margin:0;font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;font-size:18px;color:var(--navy);font-weight:600;line-height:1.9}
+.name{font-size:22px;font-weight:800;color:var(--ink);margin:8px 0 0}
+.name small{display:block;font-size:12px;color:var(--sub);font-weight:600}
+.msg p{margin:0 0 20px}
+.msg p:last-child{font-weight:800;color:var(--ink);font-size:18px;border-left:4px solid var(--gold);padding-left:16px;margin-top:28px}
 
-/* よくある質問・会社概要 */
-.faq{margin:0}
-.faq dt{font-weight:700;color:var(--ink);padding:0 0 4px}
-.faq dd{margin:0 0 22px;padding:0 0 22px;color:var(--sub);border-bottom:1px solid var(--line)}
-.faq dd:last-of-type{margin:0;border:0;padding-bottom:0}
-.co{margin:0;display:grid;grid-template-columns:110px 1fr}
-.co dt,.co dd{padding:12px 0;border-bottom:1px solid var(--line)}
-.co dt{color:var(--mute);font-size:14px}
-.co dd{margin:0}
-.co dt:first-of-type,.co dd:first-of-type{padding-top:0}
+/* よくある質問 */
+.faq{margin:0;border-top:1px solid var(--line)}
+.faq dt{font-weight:700;color:var(--ink);padding:20px 0 6px 34px;position:relative}
+.faq dt::before{content:"Q";position:absolute;left:0;top:20px;font-family:var(--num);color:var(--gold-t);font-weight:700}
+.faq dd{margin:0;padding:0 0 20px 34px;border-bottom:1px solid var(--line);color:var(--sub)}
 
-/* お問い合わせ */
-.contact{text-align:center;background:var(--tint);border-bottom:0}
-.contact h2{font-size:28px;margin-bottom:20px}
-.contact p{color:var(--sub);margin:0 auto 26px;max-width:620px}
-.mailtxt{font-size:14px;letter-spacing:.06em;margin-bottom:12px!important}
+/* 会社概要 */
+.co{margin:0;display:grid;grid-template-columns:120px 1fr;border-top:1px solid var(--line)}
+.co dt,.co dd{padding:16px 0;border-bottom:1px solid var(--line);margin:0}
+.co dt{font-weight:700;color:var(--ink);font-size:14px}
+.news{list-style:none;margin:36px 0 0;padding:0;font-size:14px;color:var(--sub)}
+.news time{font-family:var(--num);color:var(--ink);font-weight:700;margin-right:18px}
 
-footer{padding:32px 0 48px;font-size:12.5px;color:var(--mute)}
-footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
-footer a{text-decoration:none}
+/* 問い合わせ（紺） */
+.contact{background:var(--ink);color:#fff}
+.contact h2{color:#fff}
+.contact .sh .no{color:#fff}
+.contact p{color:var(--ink-100);max-width:44em}
+.contact .cta{margin:32px 0 0}
+.mailtxt{font-family:var(--num);color:#fff;font-size:15px}
+.contact .note{color:var(--ink-300)}
+.contact .note a{color:#fff}
+
+footer{border-top:1px solid var(--line);font-size:12px;color:var(--sub)}
+footer .w{display:flex;justify-content:space-between;height:64px;align-items:center}
 
 /* 個人情報のページ */
-.doc{max-width:820px}
-.doc h2{font-family:inherit;font-size:15px;margin:36px 0 6px;color:var(--navy)}
-.doc p,.doc li{color:#333}
+.doc{max-width:760px}
+.doc h2{font-size:18px;margin:32px 0 8px}
 
-@media (max-width:900px){
-  .hero{grid-template-columns:1fr;gap:40px}
-  .svc{grid-template-columns:1fr}
-  .svc>div,.svc>div+div{padding:22px 0;border-left:0;border-bottom:1px solid var(--line)}
-  .tl{grid-template-columns:1fr;gap:28px;padding-left:28px}
-  .tl::before{left:6px;right:auto;top:6px;bottom:6px;width:1px;height:auto}
-  .tl li{padding-top:0}
-  .tl li::before{left:-28px;top:4px}
-  .two{grid-template-columns:1fr;gap:20px}
+/* 動き（一度だけ） */
+@media (prefers-reduced-motion:no-preference){
+  .stair li{animation:up .7s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i) * .12s + .15s)}
+  @keyframes up{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+  .js .rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+  .js .rv.in{opacity:1;transform:none}
+}
+
+/* 幅が狭い画面 */
+@media (max-width:980px){
+  nav a:not(.navcta){display:none}
+  .hero{grid-template-columns:1fr;gap:48px;padding-top:56px;padding-bottom:64px}
+  .two{grid-template-columns:1fr;gap:28px}
+  .stair ol{height:240px}
 }
 @media (max-width:700px){
   .w{padding:0 20px}
-  header{position:static}
-  header .w{height:auto;padding-top:16px;padding-bottom:14px;flex-direction:column;align-items:flex-start;gap:10px}
-  nav{flex-wrap:wrap;gap:8px 16px}
-  .lead{padding:56px 0 60px}
-  .lead h1{font-size:25px}
-  .hero-fig{padding:18px 14px 14px}
-  section{padding:64px 0}
-  section h2{font-size:21px}
-  .ba-h{display:none}
-  .ba-r{grid-template-columns:1fr}
-  .ba-r>div:last-child::before{content:"↓";left:22px;top:-14px;padding:0 4px}
-  .contact h2{font-size:21px}
   .pc{display:none}
-}
-
-/* v5.1 IT 顧問を足して4つ＝2列×2段 */
-.svc{grid-template-columns:repeat(2,1fr)}
-.svc>div{padding:28px 32px 26px 0;border-bottom:1px solid var(--line)}
-.svc>div+div{padding-left:0;border-left:0}
-.svc>div:nth-child(2n){padding-left:32px;padding-right:0;border-left:1px solid var(--line)}
-.svc>div:nth-last-child(-n+2){border-bottom:0}
-@media (max-width:900px){
-  .svc{grid-template-columns:1fr}
-  .svc>div,.svc>div:nth-child(2n){padding:22px 0;border-left:0;border-bottom:1px solid var(--line)}
-  .svc>div:last-child{border-bottom:0}
-}
-
-/* v5.2 これまでに携わった領域・お知らせ（CRELI・Free Life&Co を参考） */
-.side{margin:14px 0 0;font-size:13px;color:var(--mute)}
-.wk,.news{list-style:none;margin:0;padding:0}
-.wk li{display:grid;grid-template-columns:200px 1fr;gap:20px;padding:16px 0;border-bottom:1px solid var(--line)}
-.wk li:first-child{padding-top:0}
-.wk li:last-child{border-bottom:0}
-.wk span{font-weight:700;color:var(--navy)}
-.news li{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
-.news li:first-child{padding-top:0}
-.news li:last-child{border-bottom:0}
-.news time{color:var(--mute);font-size:14px;letter-spacing:.06em}
-@media (max-width:700px){
-  .wk li{grid-template-columns:1fr;gap:2px}
-  nav{font-size:13px}
-}
-
-/* v6 おしゃれに（本人 12/19「ホームページもおしゃれにして」）
-   参考：Free Life&Co（大きく細い明朝・短い線付きラベル・矢印のボタン）／トリプルウィン（英字の小見出し）／CRELI（メニューの英字・ふわっと出る動き）
-   色は白地と紺だけのまま */
-body{font-size:15.5px}
-header .w{height:76px}
-nav{gap:26px}
-nav a:not(.navcta){display:flex;flex-direction:column;align-items:center;line-height:1.35}
-nav a small{font-family:"Helvetica Neue",Arial,sans-serif;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);margin-top:2px}
-nav a:not(.navcta) span{position:relative}
-nav a:not(.navcta) span::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1px;background:var(--navy);transform:scaleX(0);transition:transform .3s}
-nav a:not(.navcta):hover span::after{transform:scaleX(1)}
-
-.lead{padding:120px 0 112px;background:linear-gradient(180deg,#f3f5f8 0%,#fff 100%);border-bottom:0}
-.hero{grid-template-columns:1.08fr .92fr;gap:72px}
-.eyebrow{display:flex;align-items:center;gap:14px;margin:0 0 26px!important;font-size:13px;font-weight:600;letter-spacing:.18em;color:var(--navy)!important}
-.eyebrow::before{content:"";width:36px;height:1px;background:var(--navy)}
-.lead h1{font-size:46px;font-weight:500;line-height:1.62;letter-spacing:.05em;color:var(--ink);margin:0 0 30px}
-.lead h1 em{font-style:normal;color:var(--navy);font-weight:600}
-.hero-fig{border:0;border-radius:10px;padding:30px 28px 24px;box-shadow:0 30px 60px -34px rgba(20,38,66,.38),0 0 0 1px rgba(20,38,66,.06)}
-.cta{display:flex;align-items:center;gap:30px;flex-wrap:wrap}
-.btn{padding:17px 30px 17px 34px;border-radius:2px;transition:background .25s}
-.btn::after{content:"→";display:inline-block;margin-left:18px;transition:transform .25s}
-.btn:hover::after{transform:translateX(5px)}
-.tlink{font-size:14px;font-weight:600;color:var(--navy);text-decoration:none;border-bottom:1px solid var(--navy);padding-bottom:3px;letter-spacing:.06em}
-.tlink::after{content:"→";margin-left:10px}
-
-/* 実績の数字の帯 */
-.facts{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.facts dl{margin:0;display:grid;grid-template-columns:repeat(3,1fr)}
-.facts dl>div{padding:40px 36px 38px}
-.facts dl>div+div{border-left:1px solid var(--line)}
-.facts dl>div:first-child{padding-left:0}
-.facts dt{font-size:13px;font-weight:600;letter-spacing:.1em;color:var(--sub)}
-.facts dd{margin:6px 0 4px;font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;font-size:56px;font-weight:500;line-height:1.2;color:var(--navy);letter-spacing:.02em}
-.facts dd small{font-size:20px;margin:0 3px;font-weight:600}
-.facts p{margin:0;font-size:13px;color:var(--mute)}
-
-/* 節 */
-section{padding:112px 0}
-.en{display:flex;align-items:center;gap:14px;margin:0 0 12px;font-family:"Helvetica Neue",Arial,sans-serif;font-size:12px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--navy)}
-.en::after{content:"";width:36px;height:1px;background:var(--navy)}
-section h2{font-size:32px;font-weight:500;letter-spacing:.07em;line-height:1.55}
-.two{grid-template-columns:260px 1fr;gap:56px}
-.ba{border-top:1px solid var(--navy)}
-.svc h3,.tl h3{letter-spacing:.04em}
-.tl-y{font-size:36px;font-weight:500}
-.msg p:last-child{font-size:21px;font-weight:500}
-.contact{padding:120px 0;background:linear-gradient(180deg,#fff 0%,#f0f3f7 100%)}
-.contact .en{justify-content:center}
-.contact .en::before{content:"";width:36px;height:1px;background:var(--navy)}
-.contact h2{font-size:34px;margin-bottom:24px}
-.contact .btn{margin-top:6px}
-footer{border-top:1px solid var(--line)}
-
-/* ふわっと出る */
-.js .rv{opacity:0;transform:translateY(18px);transition:opacity .9s ease,transform .9s ease}
-.js .rv.in{opacity:1;transform:none}
-
-@media (max-width:900px){
-  .hero{grid-template-columns:1fr;gap:44px}
-  .facts dl{grid-template-columns:1fr}
-  .facts dl>div,.facts dl>div:first-child{padding:26px 0}
-  .facts dl>div+div{border-left:0;border-top:1px solid var(--line)}
-  nav a small{display:none}
-}
-@media (max-width:700px){
-  .lead{padding:56px 0 64px}
-  .lead h1{font-size:29px;line-height:1.6}
-  .eyebrow{font-size:12px;letter-spacing:.12em}
-  .cta{gap:18px}
-  .facts dd{font-size:44px}
   section{padding:72px 0}
-  section h2{font-size:24px}
-  .contact{padding:80px 0}
-  .contact h2{font-size:23px}
-  .tl-y{font-size:30px}
+  h1{font-size:min(30px,7.6vw)}
+  .stair{padding-left:12px}
+  .stair ol{height:200px;gap:6px}
+  .stair li{min-height:74px;padding:10px 8px}
+  .stair small{display:none}
+  .stair b{font-size:14px}
+  .facts dl{grid-template-columns:1fr;gap:18px}
+  .facts dl>div{padding:0;border-left:0}
+  .facts dd{font-size:44px}
+  .svc{grid-template-columns:1fr}
+  .svc>div{padding:26px 22px}
+  .plan{grid-template-columns:1fr}
+  .plan li{margin-top:0}
+  .own{grid-template-columns:1fr}
+  .wk li{grid-template-columns:1fr;gap:4px}
+  .co{grid-template-columns:90px 1fr}
+  /* 表は縦に積む */
+  .tb thead{display:none}
+  .tb,.tb tbody,.tb tr,.tb th,.tb td{display:block;width:100%}
+  .tb tr{border:1px solid var(--line);border-top:3px solid var(--ink);margin-bottom:14px;background:var(--white)}
+  .tb tbody th{border-bottom:1px solid var(--line);padding:12px 16px;white-space:normal;min-width:0}
+  .tb td{border-bottom:0;padding:10px 16px 12px}
+  .tb td::before{content:attr(data-l);display:block;font-size:11px;font-weight:700;color:var(--ink-300);letter-spacing:.08em}
+  .cmp td:last-child{border-left:0;border-top:1px solid var(--line)}
 }
+
+/* v8.1 最初の帯に背景の画像（本人 12/19「画像が何にもないのが問題」→ ChatGPT で生成）。段の図は料金の節へ */
+.lead{background:#fff url(assets/hero.jpg) right center/cover no-repeat;position:relative}
+.lead::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.97) 0%,rgba(255,255,255,.9) 38%,rgba(255,255,255,.15) 62%,rgba(255,255,255,0) 100%)}
+.lead .w{position:relative}
+.hero{grid-template-columns:1fr;min-height:560px;padding-top:96px;padding-bottom:96px}
+.hero-t{max-width:600px}
+#price .stair{margin:0 0 48px;max-width:860px}
+#price .stair ol{height:auto}
+#price .stair li{height:calc(118px + (var(--i) - 1) * 46px);min-height:0}
 @media (max-width:700px){
-  header .w{height:auto}
-  nav a:not(.navcta){display:inline;line-height:1.6}
-  nav a:not(.navcta) span::after{display:none}
+  .lead{background-position:72% center}
+  .lead::before{background:rgba(255,255,255,.86)}
+  .hero{min-height:0;padding-top:56px;padding-bottom:64px}
+  #price .stair li{height:calc(92px + (var(--i) - 1) * 30px)}
 }
-@media (max-width:700px){ nav{gap:4px 18px} header .w{gap:8px} }
-
-/* v6.3 幅1000px前後で見出しが「仕事／を、」と折れるのを防ぐ */
-.lead h1{font-size:clamp(30px,3.5vw,46px)}
-@media (max-width:700px){.lead h1{font-size:29px}}
-
-/* v6.4 色の案A：ロゴの金 #E8B03A を差し色に（本人 12/19「色がやっぱいるっぽいね」→「おすすめで」） */
-.eyebrow::before,.en::after,.contact .en::before{background:#E8B03A!important;height:2px!important}
-.lead{background:linear-gradient(180deg,#fbf6ea 0%,#fff 100%)}
-.lead h1 em{background:linear-gradient(transparent 62%,#f7dfa3 62%)}
-.btn::after{color:#E8B03A}
-.facts{background:#fffaf0}.facts dd small{color:#c8921c}
-.tl li:nth-child(2)::before{background:#E8B03A;border-color:#E8B03A}
-.tlink{border-bottom:2px solid #E8B03A}
-.ba-h span:last-child,.ba-r>div:last-child{background:#fdf6e6}
-.contact{background:linear-gradient(180deg,#fff 0%,#fbf3df 100%)}
-
-/* v6.5 もっと色でメリハリ（本人 12/19）：白・クリーム・紺の帯を交互に。金は要所だけ */
-:root{--gold:#E8B03A;--gold2:#c8921c;--cream:#fbf6ea}
-/* 実績の数字＝紺の帯 */
-.facts{background:var(--navy);border:0}
-.facts dt{color:#fff}
-.facts dd{color:#fff}
-.facts dd small{color:var(--gold)}
-.facts p{color:#a9b5c7}
-.facts dl>div+div{border-left-color:#2b4064}
-/* 節の地を交互に */
-#work,#works,#faq{background:var(--cream)}
-#work .svc,#work .svc>div,#works .wk li,#faq .faq dd{border-color:#eadfc4}
-/* 事例の表：「仕組みにした後」を紺に */
-.ba{border-top:2px solid var(--navy)}
-.ba-h span:last-child{background:var(--navy);color:#fff}
-.ba-r>div:last-child{background:#fdf6e6}
-.ba-r>div:last-child::before{color:var(--gold2)}
-/* お手伝いできること：見出しの頭に金の短い線 */
-.svc h3::before{content:"";display:block;width:28px;height:3px;background:var(--gold);margin-bottom:14px}
-/* 料金：お試しを強く */
-.tl li:nth-child(2) .tl-y{color:var(--gold2)}
-.tl li:nth-child(2) h3{color:var(--navy)}
-/* これまでの領域：お客様の名前の側を紺の太字のまま、行頭に金の点 */
-.wk span{position:relative;padding-left:16px}
-.wk span::before{content:"";position:absolute;left:0;top:.75em;width:7px;height:7px;border-radius:50%;background:var(--gold)}
-/* 代表より：最後の一文を金の線で囲む */
-.msg p:last-child{border-left:3px solid var(--gold);padding-left:20px}
-/* 問い合わせ＝紺の帯・金のボタン */
-.contact{background:var(--navy)}
-.contact h2,.contact .en{color:#fff!important}
-.contact .en::before,.contact .en::after{background:var(--gold)!important}
-.contact p,.contact .note,.contact .note a,.contact .mailtxt{color:#c9d1dd!important}
-.contact .btn{background:var(--gold);color:var(--navy)}
-.contact .btn:hover{background:#f0c25e}
-footer{background:#0e1b30;color:#8fa0b8;border:0}
-footer a{color:#c9d1dd}
-.contact .btn::after{color:var(--navy)}
-
-/* v6.7 もっと色（本人 12/19「HPもっといろ」）：薄い青を3つ目の地に・カードに色・代表よりも紺の帯に */
-:root{--sky:#eaf0f8;--sky2:#d6e2f1}
-header{border-top:3px solid var(--gold)}
-/* 最初の帯：図の後ろに紺の板 */
-.lead{background:linear-gradient(135deg,#f9efd6 0%,#fdf8ec 55%,#eef3fa 100%)}
-.hero-fig{background:#fff;box-shadow:22px 22px 0 var(--navy),0 30px 60px -34px rgba(20,38,66,.38)}
-/* 事例：薄い青の地 */
-section:has(.ba){background:var(--sky)}
-.ba-r>div:first-child{background:#fff}
-.ba-r{border-top-color:var(--sky2)}
-.ba-r>div:last-child::before{background:var(--sky)}
-/* お手伝いできること：白いカード */
-#work .svc{gap:20px;border:0}
-#work .svc>div,#work .svc>div:nth-child(2n){background:#fff;border:0!important;border-top:4px solid var(--navy)!important;border-radius:4px;padding:30px 30px 28px;box-shadow:0 18px 40px -30px rgba(20,38,66,.35)}
-#work .svc>div:nth-child(2),#work .svc>div:nth-child(3){border-top-color:var(--gold)!important}
-.scope-line{border-top-color:#eadfc4}
-/* 料金：薄い青の地にカード・お試しは紺のカード */
-#price{background:var(--sky)}
-#price .tl::before{top:34px;background:var(--sky2);height:2px}
-#price .tl li{background:#fff;border-radius:6px;padding:62px 28px 30px;z-index:1;box-shadow:0 18px 40px -30px rgba(20,38,66,.35)}
-#price .tl li::before{left:28px;top:27px}
-#price .tl li:nth-child(2){background:var(--navy);color:#fff;transform:translateY(-10px)}
-#price .tl li:nth-child(2) h3{color:#fff}
-#price .tl li:nth-child(2) .tl-n{color:var(--gold)}
-#price .tl li:nth-child(2) .tl-y{color:var(--gold)}
-#price .tl li:nth-child(2)>p:last-child{color:#d2dae6}
-#price .tl li:nth-child(2)::before{border-color:var(--gold)}
-/* 代表より：紺の帯 */
-#company{background:var(--navy2)}
-#company h2,#company .name{color:#fff}
-#company .en{color:#fff}
-#company .name small{color:#a9b5c7}
-#company .msg p{color:#dfe5ee}
-#company .msg p:last-child{border:0;padding:0;color:var(--gold);font-size:22px}
-/* 会社概要：薄い青 */
-section:has(.co){background:var(--sky)}
-section:has(.co) .co dt,section:has(.co) .co dd{border-color:var(--sky2)}
-/* 英字ラベルの字を金寄りに（明るい地だけ） */
-.en{color:var(--gold2)}
-.facts .en,.contact .en,#company .en{color:#fff}
-@media (max-width:900px){
-  #price .tl{padding-left:0}
-  #price .tl::before{display:none}
-  #price .tl li:nth-child(2){transform:none}
-  .hero-fig{box-shadow:12px 12px 0 var(--navy)}
-}
-#work .svc h3::before{display:none}
-
-/* v6.9 もうちょいパキッとした色（本人 12/19）：くすみ・ぼかしをやめ、鮮やかな紺・青・山吹の面をはっきり切り替える */
-:root{--navy:#0b2a63;--navy2:#0b2a63;--blue:#1f5fe0;--gold:#f5b400;--gold2:#d99a00;--cream:#fff3c4;--sky:#e6efff;--sky2:#c6d8ff}
-header{border-top:4px solid var(--gold)}
-.lead{background:#fff}
-.lead h1 em{background:linear-gradient(transparent 60%,#ffd84d 60%)}
-.hero-fig{box-shadow:22px 22px 0 var(--blue)}
-.eyebrow{color:var(--blue)!important}
-.en{color:var(--blue)}
-.eyebrow::before,.en::after,.contact .en::before{background:var(--gold)!important;height:3px!important}
-.btn{background:var(--navy)}
-.btn:hover{background:var(--blue)}
-.tlink{border-bottom:3px solid var(--gold)}
-/* 実績の数字 */
-.facts dl>div+div{border-left-color:#24468a}
-.facts p{color:#b9c8e6}
-/* 事例 */
-.ba{border-top:3px solid var(--navy)}
-.ba-r>div:last-child{background:#fff7d6}
-.ba-r>div:last-child::before{color:var(--blue);background:var(--sky)}
-/* お手伝い：山吹の地に白いカード */
-#work .svc>div,#work .svc>div:nth-child(2n){border-top-color:var(--navy)!important;box-shadow:none}
-#work .svc>div:nth-child(2),#work .svc>div:nth-child(3){border-top-color:var(--blue)!important}
-.scope-line{border-top-color:#ecd47a}
-/* 料金 */
-#price .tl li{box-shadow:none;border:1px solid var(--sky2)}
-#price .tl li:nth-child(2){border-color:var(--navy)}
-/* 領域：白い地に青い点 */
-#works{background:#fff}
-#works .wk li{border-color:var(--line)}
-.wk span::before{background:var(--blue)}
-/* 代表より：鮮やかな青の帯 */
-#company{background:var(--blue)}
-#company .name small{color:#cfdcff}
-#company .msg p{color:#eef3ff}
-#company .msg p:last-child{color:#ffd84d}
-#company .en::after{background:var(--gold)!important}
-/* よくある質問：山吹の薄い地 */
-#faq .faq dd{border-color:#ecd47a}
-/* 問い合わせ・一番下 */
-.contact p,.contact .note,.contact .note a,.contact .mailtxt{color:#d3def5!important}
-.contact .btn:hover{background:#ffc933}
-footer{background:#071c45;color:#9fb1d6}
-
-/* v7.0 もっとメリハリ（本人 12/19）：薄い地をやめ、白と濃い色の面を交互に。見出しと数字を大きく太く */
-:root{--yel:#ffcc1a}
-section h2{font-size:40px;font-weight:600;letter-spacing:.05em}
-.en{font-size:13px;font-weight:700}
-.lead h1{font-weight:600;color:var(--navy)}
-.lead h1 em{background:linear-gradient(transparent 58%,var(--yel) 58%)}
-/* 実績の数字＝鮮やかな青の帯・数字を大きく */
-.facts{background:var(--blue)}
-.facts dl>div{padding:52px 36px 50px}
-.facts dl>div+div{border-left-color:rgba(255,255,255,.28)}
-.facts dd{font-size:72px;font-weight:600}
-.facts dd small{color:var(--yel);font-size:24px}
-.facts dt{font-size:14px}
-.facts p{color:#dce6ff}
-/* 事例＝白 */
-section:has(.ba){background:#fff}
-.ba-h span:first-child{background:#f1f3f7}
-.ba-r>div:first-child{background:#f7f8fb}
-.ba-r>div:last-child{background:#fff4c2}
-.ba-r>div:last-child::before{background:#fff}
-/* お手伝い＝紺の面に白いカード */
-#work{background:var(--navy)}
-#work h2,#work .en{color:#fff}
-#work .svc>div:nth-child(2),#work .svc>div:nth-child(3){border-top-color:var(--yel)!important}
-#work .svc>div:nth-child(1),#work .svc>div:nth-child(4){border-top-color:var(--blue)!important}
-#work .svc>div{border-top-width:6px!important}
-#work .scope-line{border-top-color:rgba(255,255,255,.25);color:#c9d6ef}
-#work .scope-line b{color:#fff}
-/* 料金＝白。お試しは青のカードで大きく */
-#price{background:#fff}
-#price .tl li{border:2px solid var(--navy)}
-#price .tl li:nth-child(2){background:var(--blue);border-color:var(--blue);transform:translateY(-14px);box-shadow:0 24px 40px -24px rgba(31,95,224,.7)}
-#price .tl li:nth-child(2) .tl-y,#price .tl li:nth-child(2) .tl-n{color:var(--yel)}
-#price .tl li:nth-child(2)>p:last-child{color:#eaf0ff}
-#price .tl li:nth-child(2)::before{background:var(--yel);border-color:var(--yel)}
-#price .tl::before{background:var(--navy)}
-.tl-y{font-size:40px}
-/* 領域＝山吹の面 */
-#works{background:var(--yel)}
-#works h2,#works .en,#works .wk span{color:var(--navy)}
-#works .en::after{background:var(--navy)!important}
-#works .side{color:#5a4a12}
-#works .wk li{border-color:rgba(11,42,99,.18);color:#1a2233}
-.wk span::before{background:var(--navy)}
-/* 代表より＝青の帯（そのまま）。最後の一文を大きく */
-#company .msg p:last-child{font-size:26px;color:var(--yel)}
-/* よくある質問・会社概要＝白 */
-#faq,section:has(.co){background:#fff}
-#faq .faq dd,section:has(.co) .co dt,section:has(.co) .co dd{border-color:var(--line)}
-@media (max-width:700px){
-  section h2{font-size:27px}
-  .facts dd{font-size:52px}
-  #company .msg p:last-child{font-size:21px}
-}
-
-/* v7.1 gisium.ai を参考に（本人 12/19「ちょっとおしゃれだったから、これも食わせておきますね」）
-   取り入れた所：明朝をやめ細めのゴシックで大きく・英字は大きな欧文・丸いボタン・角の丸いカード・本文を少し大きく。色は v7.0 のまま */
-:root{--sans:"Helvetica Neue","Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif}
-.mincho,h1,h2,.tl-y,.facts dd,#company .msg p:last-child{font-family:var(--sans)}
-.lead h1{font-weight:500;letter-spacing:.02em;line-height:1.5;font-size:clamp(32px,3.9vw,52px)}
-.lead h1 em{font-weight:700}
-section h2{font-weight:500;letter-spacing:.02em;font-size:42px;line-height:1.45}
-.en{font-family:"Helvetica Neue",Arial,sans-serif;font-size:15px;font-weight:500;letter-spacing:.08em;text-transform:none}
-.en::after{width:28px}
-.facts dd{font-weight:300;letter-spacing:-.01em;font-size:80px}
-.facts dd small{font-weight:600}
-.tl-y{font-weight:300;letter-spacing:-.01em;font-size:44px}
-#company .msg p:last-child{font-weight:600;font-size:24px;line-height:1.7}
-body{font-size:16px}
-/* 丸いボタン */
-.btn{border-radius:999px;padding:16px 30px 16px 34px}
-nav a.navcta{border-radius:999px;background:var(--navy);color:#fff;border-color:var(--navy);padding:7px 20px}
-nav a.navcta:hover{background:var(--blue);border-color:var(--blue)}
-/* 角の丸いカード */
-#work .svc>div,#work .svc>div:nth-child(2n){border-radius:14px;border-top:0!important;padding:34px 32px 30px}
-#work .svc>div::before{content:"";display:block;width:36px;height:6px;border-radius:3px;background:var(--blue);margin-bottom:18px}
-#work .svc>div:nth-child(2)::before,#work .svc>div:nth-child(3)::before{background:var(--yel)}
-#price .tl li{border-radius:14px}
-.hero-fig{border-radius:14px}
-.ba{border-radius:14px;overflow:hidden;border-top:0}
-@media (max-width:700px){
-  .lead h1{font-size:30px}
-  section h2{font-size:28px}
-  .facts dd{font-size:56px}
-  .tl-y{font-size:34px}
-}
-
-/* v7.2 動きと表で IT らしさを（本人 12/19「gisium.ai みたいに、動きを入れたり、表を入れたり。ITっぽさをちょっと出して」）
-   取り入れた動き：点の線を光が渡る・点が脈打つ・図の箱が順に光る・点線が流れる・数字が数え上がる。等幅の英字ラベル。動きを減らす設定の人には止める */
-:root{--mono:"SF Mono",Menlo,Consolas,"Roboto Mono",monospace}
-.mono,code{font-family:var(--mono)}
-.en{font-family:var(--mono);font-size:13px;letter-spacing:.06em}
-.en::before{content:"/";color:var(--gold);margin-right:-6px}
-/* 最初の帯：うすい方眼 */
-.lead{background-color:#fff;background-image:linear-gradient(rgba(11,42,99,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(11,42,99,.05) 1px,transparent 1px);background-size:32px 32px}
-/* 動く仕組みの図 */
-.sys{padding:24px 26px 22px}
-.sys-h{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--sub);margin-bottom:16px}
-.live{width:9px;height:9px;border-radius:50%;background:#22c55e;animation:pulse 2.4s ease-out infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(34,197,94,.45)}70%,100%{box-shadow:0 0 0 10px rgba(34,197,94,0)}}
-.pipe{list-style:none;margin:0;padding:0 0 0 22px;position:relative;display:grid;gap:10px}
-.pipe::before{content:"";position:absolute;left:5px;top:12px;bottom:12px;width:2px;background:linear-gradient(180deg,var(--blue) 0 4px,transparent 4px 10px) 0 0/2px 10px repeat-y;animation:flw .8s linear infinite}
-@keyframes flw{to{background-position:0 10px}}
-.pipe li{position:relative;display:flex;align-items:center;gap:14px;border:1px solid var(--line);border-radius:10px;padding:11px 14px;background:#fff;animation:lay 6s infinite;animation-delay:calc(var(--i)*1.5s)}
-.pipe li::before{content:"";position:absolute;left:-21px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:#fff;border:2px solid var(--blue)}
-.pipe code{font-size:10.5px;letter-spacing:.06em;color:var(--blue);background:var(--sky);border-radius:4px;padding:3px 7px;min-width:86px;text-align:center}
-.pipe b{font-size:14px;color:var(--navy)}
-@keyframes lay{0%,100%{border-color:var(--line);box-shadow:none}6%{border-color:var(--blue);box-shadow:0 0 0 3px rgba(31,95,224,.12)}22%{border-color:var(--line);box-shadow:none}}
-.mini{width:100%;border-collapse:collapse;margin-top:18px;font-size:12.5px}
-.mini th{text-align:left;font-weight:600;color:var(--mute);font-size:11px;letter-spacing:.06em;padding:0 8px 6px;border-bottom:1px solid var(--line)}
-.mini td{padding:8px;border-bottom:1px solid var(--line);color:var(--ink)}
-.mini td.mono{color:var(--sub);font-size:11.5px}
-.mini tbody tr{animation:row 9s infinite;animation-delay:calc(var(--r)*.9s)}
-@keyframes row{0%{opacity:0;transform:translateY(6px)}6%,88%{opacity:1;transform:none}96%,100%{opacity:0}}
-.st{display:inline-block;font-size:11px;font-weight:600;border-radius:999px;padding:2px 10px}
-.st.ok{background:#e3f6ea;color:#147a3d}
-.st.ai{background:#fff3c4;color:#8a6200}
-/* お手伝いのカード：頭の点の線を光が渡る */
-#work .svc>div::before{width:auto;height:8px;border-radius:0;background:radial-gradient(circle,#c6d3ea 1.2px,transparent 1.7px) 0 50%/10px 8px repeat-x!important}
-#work .svc>div{position:relative}
-#work .svc>div::after{content:"";position:absolute;left:32px;right:32px;top:34px;height:8px;background:radial-gradient(circle,var(--blue) 1.8px,transparent 2.2px) 0 50%/10px 8px repeat-x;-webkit-mask:linear-gradient(90deg,transparent,#000 45%,#000 55%,transparent) -70% 0/40% 100% no-repeat;mask:linear-gradient(90deg,transparent,#000 45%,#000 55%,transparent) -70% 0/40% 100% no-repeat;animation:swp 6s linear infinite;animation-delay:calc(var(--k,0)*1.5s)}
-#work .svc>div:nth-child(2){--k:1}#work .svc>div:nth-child(3){--k:2}#work .svc>div:nth-child(4){--k:3}
-#work .svc>div:nth-child(2)::after,#work .svc>div:nth-child(3)::after{background:radial-gradient(circle,#e0a000 1.8px,transparent 2.2px) 0 50%/10px 8px repeat-x}
-@keyframes swp{0%{-webkit-mask-position:-70% 0;mask-position:-70% 0}40%,100%{-webkit-mask-position:170% 0;mask-position:170% 0}}
-/* 使う道具と仕組み：濃い地に方眼 */
-#tech{background-color:#071c45;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:40px 40px;color:#dfe7f5;border:0}
-#tech h2{color:#fff}
-#tech .en{color:#8fb0ff}
-#tech .sub{color:#b5c3dd}
-#tech .note{color:#8a9bbb;margin-top:16px}
-.layers{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:40px 0 44px}
-.layers::before{content:"";position:absolute;left:4%;right:4%;top:50%;height:2px;background:linear-gradient(90deg,#5b82e6 0 4px,transparent 4px 10px) 0 0/10px 2px repeat-x;animation:flwx .8s linear infinite}
-@keyframes flwx{to{background-position:10px 0}}
-.layers>div{position:relative;display:flex;flex-direction:column;gap:4px;border:1px solid rgba(255,255,255,.16);border-radius:12px;background:#0b2a63;padding:18px 16px 16px;animation:layd 7.5s infinite;animation-delay:calc(var(--i)*1.5s)}
-.layers code{font-size:11px;letter-spacing:.1em;color:var(--yel)}
-.layers b{font-size:17px;color:#fff}
-.layers small{font-size:12.5px;color:#aebbd6;line-height:1.6}
-@keyframes layd{0%,100%{border-color:rgba(255,255,255,.16);background:#0b2a63}5%{border-color:var(--yel);background:#123677}20%{border-color:rgba(255,255,255,.16);background:#0b2a63}}
-.tbl-wrap{overflow-x:auto;border-radius:14px;border:1px solid rgba(255,255,255,.16)}
-.tools{width:100%;border-collapse:collapse;font-size:14.5px;min-width:620px}
-.tools th{text-align:left;font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.08em;color:var(--yel);background:rgba(255,255,255,.05);padding:14px 20px}
-.tools td{padding:15px 20px;border-top:1px solid rgba(255,255,255,.1);color:#dfe7f5;vertical-align:top}
-.tools td:first-child{font-weight:700;color:#fff;white-space:nowrap}
-.tools tbody tr{transition:background .25s}
-.tools tbody tr:hover{background:rgba(255,255,255,.05)}
-/* 料金：つなぎの線が流れる・お試しの点が脈打つ */
-#price .tl::before{background:linear-gradient(90deg,var(--navy) 0 4px,transparent 4px 10px) 0 0/10px 2px repeat-x;animation:flwx .8s linear infinite}
-#price .tl li:nth-child(2)::before{animation:pulsey 2.4s ease-out infinite}
-@keyframes pulsey{0%{box-shadow:0 0 0 0 rgba(255,204,26,.6)}70%,100%{box-shadow:0 0 0 12px rgba(255,204,26,0)}}
-/* カードを持ち上げる */
-#work .svc>div,#price .tl li{transition:transform .3s,box-shadow .3s}
-#work .svc>div:hover{transform:translateY(-4px);box-shadow:0 20px 36px -24px rgba(0,0,0,.5)}
-@media (max-width:900px){
-  .layers{grid-template-columns:1fr 1fr}
-  .layers::before{display:none}
-}
-@media (max-width:700px){
-  .layers{grid-template-columns:1fr}
-  .sys{padding:18px 16px}
-  .pipe code{min-width:74px}
-}
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important}
-}
-
-/* v7.3 見出しが「を、」だけ次の行に落ちるのを防ぐ（本人 12/19「なんで…だけ下に改行すんねん、気に入らん」）
-   ①最初の見出しはまとまり（.nb）の中で折らない ②字の大きさを欄の幅から決める（10字＋句読点が必ず入る）
-   ③ほかの見出しも語の切れ目で折る（auto-phrase）・行の長さをそろえる */
-.lead h1 .nb{white-space:nowrap}
-.lead h1{font-size:clamp(28px,3.15vw,46px)}
-h1,h2,h3,.tl-y,#company .msg p:last-child{word-break:auto-phrase;text-wrap:balance}
-@media (max-width:900px){.lead h1{font-size:min(44px,7.2vw)}}
-@media (max-width:700px){.lead h1{font-size:min(30px,7.6vw)}}
+/* 行の終わりに1〜2字だけ残らないように（語の切れ目で折る・最後の行を短くしない） */
+p,td,th,li,dt,dd{word-break:auto-phrase;text-wrap:pretty}
