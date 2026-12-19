@@ -332,3 +332,66 @@ section{padding-top:96px;padding-bottom:96px}
 @media (max-width:700px){.lead.town{background-size:auto 250px;background-position:62% bottom}.lead.town::before{background:linear-gradient(180deg,#F7F4EE 0%,#F7F4EE 62%,rgba(247,244,238,0) 74%)}}
 .lead.town .lede{max-width:30em}
 @media (min-width:701px) and (max-width:1100px){.lead.town{background-size:80% auto}.lead.town::before{background:linear-gradient(90deg,#F7F4EE 0%,#F7F4EE 46%,rgba(247,244,238,.6) 60%,rgba(247,244,238,0) 72%)}}
+/* v9.6 動き（動きを減らす設定の人には出さない） */
+.deco{display:none}
+@media (prefers-reduced-motion:no-preference){
+ /* ホーム：文字が順に浮かぶ・下線が引かれる・街が右から入る・付箋がふわふわ */
+ .lead.town .hero-t>*{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+ .lead.town .hero-t>*:nth-child(1){animation-delay:.05s}
+ .lead.town .hero-t>*:nth-child(2){animation-delay:.18s}
+ .lead.town .hero-t>*:nth-child(3){animation-delay:.34s}
+ .lead.town .hero-t>*:nth-child(4){animation-delay:.48s}
+ .lead.town .hero-t>*:nth-child(5){animation-delay:.6s}
+ .lead.town h1 .nb:last-child{background:linear-gradient(transparent 74%,rgba(232,176,58,.5) 74%) no-repeat 0 0/0% 100%;animation:uline .9s ease 1s forwards}
+ .lead.town{animation:townin 1.4s cubic-bezier(.2,.7,.2,1) both}
+ .deco{display:block;position:absolute;inset:0;pointer-events:none;z-index:0}
+ .deco i{position:absolute;width:22px;height:22px;border-radius:2px;box-shadow:0 2px 4px rgba(20,38,66,.12);animation:flt 6s ease-in-out infinite}
+ .deco i::after{content:"";position:absolute;left:4px;right:6px;top:8px;height:2px;background:rgba(20,38,66,.25);box-shadow:0 5px 0 rgba(20,38,66,.18)}
+ .deco i:nth-child(1){left:58%;top:12%;background:#F6D66B;--r:-8deg;animation-delay:0s}
+ .deco i:nth-child(2){left:68%;top:6%;background:#9FD3A6;--r:6deg;animation-delay:-1.5s;width:18px;height:18px}
+ .deco i:nth-child(3){left:80%;top:14%;background:#F3A98B;--r:-4deg;animation-delay:-3s}
+ .deco i:nth-child(4){left:91%;top:7%;background:#9DC3E8;--r:9deg;animation-delay:-4.2s;width:18px;height:18px}
+ .deco i:nth-child(5){left:50%;top:26%;background:#F6D66B;--r:4deg;animation-delay:-2.2s;width:16px;height:16px}
+ .lead .w{z-index:1}
+ .tlink{position:relative}
+ .tlink:hover{opacity:.85}
+ .lead.town .tlink{animation:rise .8s cubic-bezier(.2,.7,.2,1) .48s both}
+ .btn{transition:transform .2s,box-shadow .2s,background .2s}
+ .btn:hover{transform:translateY(-2px);box-shadow:inset 0 -3px 0 var(--gold),0 8px 18px rgba(20,38,66,.18)}
+ /* 理念：2行が順に入る */
+ .js .phil .w.in .phil-q .nb{display:inline-block;animation:slidein .9s cubic-bezier(.2,.7,.2,1) both}
+ .js .phil .w.in .phil-q .nb:last-child{animation-delay:.35s}
+ .js .phil .w.in .phil-t{animation:rise .9s ease .7s both}
+ /* 3本柱の絵：ゆっくり上下・かざすと少し寄る */
+ .why .ill img{transition:transform .5s ease}
+ .js .why-s .w.in .why li .ill img{animation:bob 5s ease-in-out infinite}
+ .js .why-s .w.in .why li:nth-child(2) .ill img{animation-delay:-1.7s}
+ .js .why-s .w.in .why li:nth-child(3) .ill img{animation-delay:-3.3s}
+ .why li{transition:transform .3s ease}
+ .why li:hover{transform:translateY(-4px)}
+ /* 自社 EC・事例の表の行が順に出る */
+ .js .w.in .tb tbody tr{animation:rise .6s ease both}
+ .js .w.in .tb tbody tr:nth-child(2){animation-delay:.08s}
+ .js .w.in .tb tbody tr:nth-child(3){animation-delay:.16s}
+ .js .w.in .tb tbody tr:nth-child(4){animation-delay:.24s}
+ .js .w.in .tb tbody tr:nth-child(5){animation-delay:.32s}
+ /* 料金のカード：かざすと浮く */
+ .plan li{transition:transform .3s ease,box-shadow .3s ease}
+ .plan li:hover{transform:translateY(-4px);box-shadow:0 10px 24px rgba(20,38,66,.1)}
+}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes uline{to{background-size:100% 100%}}
+@keyframes townin{from{background-position:right -80px bottom}to{background-position:right 0 bottom}}
+@keyframes flt{0%,100%{transform:translateY(0) rotate(var(--r))}50%{transform:translateY(-10px) rotate(calc(var(--r) * -1))}}
+@keyframes slidein{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@media (max-width:700px){.deco i:nth-child(n){top:auto;bottom:calc(220px + var(--b,0px))}.deco i:nth-child(1){left:12%;--b:10px}.deco i:nth-child(2){left:30%;--b:30px}.deco i:nth-child(3){left:72%;--b:0px}.deco i:nth-child(4){left:88%;--b:24px}.deco i:nth-child(5){display:none}}
+@media (max-width:700px){@keyframes townin{from{background-position:62% bottom}to{background-position:62% bottom}}}
+@media (prefers-reduced-motion:no-preference){
+ .deco i{width:30px;height:30px}
+ .deco i::after{left:6px;right:8px;top:11px;height:3px;box-shadow:0 7px 0 rgba(20,38,66,.18)}
+ .deco i:nth-child(2),.deco i:nth-child(4){width:24px;height:24px}
+ .deco i:nth-child(5){width:22px;height:22px}
+}
+@media (max-width:700px){.deco i{width:22px!important;height:22px!important}}
+@media (max-width:700px){.deco{display:none!important}}

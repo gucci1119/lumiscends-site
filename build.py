@@ -17,7 +17,7 @@ def page(title, desc, body, path=""):
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <link rel="icon" href="assets/favicon.png">
-<link rel="stylesheet" href="style.css?v=9.5">
+<link rel="stylesheet" href="style.css?v=9.7">
 </head>
 <body>
 <header><div class="w">
@@ -42,7 +42,7 @@ var cs=document.querySelectorAll('.cnt');var io2=new IntersectionObserver(functi
 
 INDEX = page("ルミセンズ合同会社", "無理はさせない。取りこぼさない。最後まで、一緒に。EC モールで売る会社の業務改善と AI・IT 活用を、自らもモールで売る目線で伴走するコンサルティング会社です。街の小さな会社のご相談もお受けします。", f'''
 <main>
-<div class="lead town"><div class="w hero">
+<div class="lead town"><div class="deco" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div class="w hero">
   <div class="hero-t">
     <p class="eyebrow">EC モール運営の、業務改善と AI・IT 活用</p>
     <h1><span class="nb">無理はさせない。</span><br><span class="nb">取りこぼさない。</span><br><span class="nb">最後まで、一緒に。</span></h1>
@@ -147,8 +147,8 @@ INDEX = page("ルミセンズ合同会社", "無理はさせない。取りこ�
   </figure>
   <ol class="plan">
     <li style="--i:1"><p class="pl-n">STEP 1　はじめに</p><h3>無料相談</h3><p class="pl-y">0<small>円・30分</small></p><p>いまの仕事の流れと、困っていることをお聞きします。オンラインで行います。</p></li>
-    <li style="--i:2"><p class="pl-n">STEP 2　1か月</p><h3>お試し</h3><p class="pl-y">10<small>万円〜</small></p><p>聞き取り（2回）のあと、仕事の流れの図と減らせる所の一覧を作り、そのうち1つを実際に動く形にしてお渡しします。</p></li>
-    <li style="--i:3"><p class="pl-n">STEP 3　その後</p><h3>月額の伴走</h3><p class="pl-y">5<small>万円〜／月</small></p><p>動かした仕組みの見回り、小さな改善、手順書の更新を続けます。月に1回、何がどれだけ減ったかをご報告します。</p></li>
+    <li style="--i:2"><p class="pl-n">STEP 2　1か月</p><h3>お試し</h3><p class="pl-y"><span class="cnt" data-to="10">10</span><small>万円〜</small></p><p>聞き取り（2回）のあと、仕事の流れの図と減らせる所の一覧を作り、そのうち1つを実際に動く形にしてお渡しします。</p></li>
+    <li style="--i:3"><p class="pl-n">STEP 3　その後</p><h3>月額の伴走</h3><p class="pl-y"><span class="cnt" data-to="5">5</span><small>万円〜／月</small></p><p>動かした仕組みの見回り、小さな改善、手順書の更新を続けます。月に1回、何がどれだけ減ったかをご報告します。</p></li>
   </ol>
   <p class="note">金額は税別です。生成 AI などのツールの利用料は別にかかります。IT 顧問とプロジェクトの進行管理（PMO）は、内容に合わせてお見積りします。</p>
 </div></section>
