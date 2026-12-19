@@ -265,3 +265,16 @@ p,td,th,li,dt,dd{word-break:auto-phrase;text-wrap:pretty}
 .why h3{margin:14px 0 10px;font-size:20px;line-height:1.5;color:var(--ink)}
 .why p{margin:0;color:var(--sub);font-size:15px;line-height:1.9}
 @media (max-width:700px){.why{grid-template-columns:1fr;gap:24px}}
+/* v8.7 3本柱の図（一度だけ描かれる） */
+.why .ill{background:var(--paper);border-radius:4px;padding:18px 20px;margin:0 0 20px}
+.why .ill svg{display:block;width:100%;max-width:300px;height:auto;margin:0 auto}
+.why li{border-top:0;padding-top:0}
+.why b{border-top:0}
+@media (prefers-reduced-motion:no-preference){
+  .js .why-s .w .ill .d{stroke-dasharray:1;stroke-dashoffset:1}
+  .js .why-s .w.in .ill .d{animation:ill-draw .9s ease forwards;animation-delay:var(--dl,0s)}
+  .js .why-s .w .ill .f{opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(.6)}
+  .js .why-s .w.in .ill .f{animation:ill-pop .5s ease forwards;animation-delay:var(--dl,0s)}
+}
+@keyframes ill-draw{to{stroke-dashoffset:0}}
+@keyframes ill-pop{to{opacity:1;transform:none}}
