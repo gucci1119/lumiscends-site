@@ -297,3 +297,51 @@ footer{border-top:1px solid var(--line)}
 footer{background:#0e1b30;color:#8fa0b8;border:0}
 footer a{color:#c9d1dd}
 .contact .btn::after{color:var(--navy)}
+
+/* v6.7 もっと色（本人 12/19「HPもっといろ」）：薄い青を3つ目の地に・カードに色・代表よりも紺の帯に */
+:root{--sky:#eaf0f8;--sky2:#d6e2f1}
+header{border-top:3px solid var(--gold)}
+/* 最初の帯：図の後ろに紺の板 */
+.lead{background:linear-gradient(135deg,#f9efd6 0%,#fdf8ec 55%,#eef3fa 100%)}
+.hero-fig{background:#fff;box-shadow:22px 22px 0 var(--navy),0 30px 60px -34px rgba(20,38,66,.38)}
+/* 事例：薄い青の地 */
+section:has(.ba){background:var(--sky)}
+.ba-r>div:first-child{background:#fff}
+.ba-r{border-top-color:var(--sky2)}
+.ba-r>div:last-child::before{background:var(--sky)}
+/* お手伝いできること：白いカード */
+#work .svc{gap:20px;border:0}
+#work .svc>div,#work .svc>div:nth-child(2n){background:#fff;border:0!important;border-top:4px solid var(--navy)!important;border-radius:4px;padding:30px 30px 28px;box-shadow:0 18px 40px -30px rgba(20,38,66,.35)}
+#work .svc>div:nth-child(2),#work .svc>div:nth-child(3){border-top-color:var(--gold)!important}
+.scope-line{border-top-color:#eadfc4}
+/* 料金：薄い青の地にカード・お試しは紺のカード */
+#price{background:var(--sky)}
+#price .tl::before{top:34px;background:var(--sky2);height:2px}
+#price .tl li{background:#fff;border-radius:6px;padding:62px 28px 30px;z-index:1;box-shadow:0 18px 40px -30px rgba(20,38,66,.35)}
+#price .tl li::before{left:28px;top:27px}
+#price .tl li:nth-child(2){background:var(--navy);color:#fff;transform:translateY(-10px)}
+#price .tl li:nth-child(2) h3{color:#fff}
+#price .tl li:nth-child(2) .tl-n{color:var(--gold)}
+#price .tl li:nth-child(2) .tl-y{color:var(--gold)}
+#price .tl li:nth-child(2)>p:last-child{color:#d2dae6}
+#price .tl li:nth-child(2)::before{border-color:var(--gold)}
+/* 代表より：紺の帯 */
+#company{background:var(--navy2)}
+#company h2,#company .name{color:#fff}
+#company .en{color:#fff}
+#company .name small{color:#a9b5c7}
+#company .msg p{color:#dfe5ee}
+#company .msg p:last-child{border:0;padding:0;color:var(--gold);font-size:22px}
+/* 会社概要：薄い青 */
+section:has(.co){background:var(--sky)}
+section:has(.co) .co dt,section:has(.co) .co dd{border-color:var(--sky2)}
+/* 英字ラベルの字を金寄りに（明るい地だけ） */
+.en{color:var(--gold2)}
+.facts .en,.contact .en,#company .en{color:#fff}
+@media (max-width:900px){
+  #price .tl{padding-left:0}
+  #price .tl::before{display:none}
+  #price .tl li:nth-child(2){transform:none}
+  .hero-fig{box-shadow:12px 12px 0 var(--navy)}
+}
+#work .svc h3::before{display:none}
