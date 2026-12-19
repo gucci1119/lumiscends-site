@@ -283,3 +283,12 @@ p,td,th,li,dt,dd{word-break:auto-phrase;text-wrap:pretty}
 /* v8.9 3本柱は ChatGPT で作った絵 */
 .why .ill{background:#f6f3ee;padding:0;overflow:hidden}
 .why .ill img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
+/* v9.0 理念の帯・見出し3行 */
+.phil{background:var(--ink);color:#fff;padding:96px 0}
+.phil .sh .no{color:#fff}
+.phil .sh .en{color:var(--ink-100)}
+.phil-q{margin:18px 0 26px;font-size:clamp(28px,4.4vw,48px);font-weight:700;line-height:1.45;letter-spacing:.02em}
+.phil-q .nb:last-child{color:var(--gold)}
+.phil-t{margin:0;max-width:40em;color:var(--ink-100);font-size:16px;line-height:2}
+.msg-end{font-weight:700;color:var(--ink)}
+.lead h1{font-size:clamp(32px,4.6vw,54px);line-height:1.35}

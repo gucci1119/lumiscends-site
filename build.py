@@ -17,7 +17,7 @@ def page(title, desc, body, path=""):
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <link rel="icon" href="assets/favicon.png">
-<link rel="stylesheet" href="style.css?v=8.9">
+<link rel="stylesheet" href="style.css?v=9.0">
 </head>
 <body>
 <header><div class="w">
@@ -40,13 +40,13 @@ var cs=document.querySelectorAll('.cnt');var io2=new IntersectionObserver(functi
 </html>
 '''
 
-INDEX = page("ルミセンズ合同会社", "毎日くり返す仕事を、人が休んでも回る仕組みに。業務の棚卸しから現場との合意づくり、AI・IT の定着まで伴走するコンサルティング会社です。", f'''
+INDEX = page("ルミセンズ合同会社", "無理はさせない。取りこぼさない。最後まで、一緒に。街の会社の業務改善と AI・IT 活用を、細かな手間まで拾いながら伴走するコンサルティング会社です。", f'''
 <main>
 <div class="lead dark"><div class="w hero">
   <div class="hero-t">
-    <p class="eyebrow">業務改革と AI・IT 活用の伴走</p>
-    <h1><span class="nb">毎日くり返す仕事を、</span><br><span class="nb">人が休んでも回る</span><span class="nb">仕組みに。</span></h1>
-    <p class="lede">ツールを入れて終わり、にはしません。業務の棚卸しから始め、現場に入り込み、業界の慣習や社内の事情まで踏まえて合意をつくる。AI と IT が仕事に根づくまで、最後まで伴走します。</p>
+    <p class="eyebrow">街の会社の、業務改善と AI・IT 活用</p>
+    <h1><span class="nb">無理はさせない。</span><br><span class="nb">取りこぼさない。</span><br><span class="nb">最後まで、一緒に。</span></h1>
+    <p class="lede">大きな会社のやり方を、そのまま持ち込むことはしません。いまの人数、いまの道具、いまの事情のままで回る形を、細かな手間ひとつまで拾いながら、一緒に探します。AI と IT は、そのための道具です。</p>
     <p class="cta"><a class="btn" href="#contact">無料相談（30分）を申し込む</a><a class="tlink" href="#price">進め方と料金</a></p>
     <p class="cta-note">お試し 10万円〜／月額 5万円〜（税別）</p>
   </div>
@@ -54,17 +54,23 @@ INDEX = page("ルミセンズ合同会社", "毎日くり返す仕事を、人�
 
 <section class="why-s"><div class="w">
   <div class="sh"><span class="no">01</span><span class="en">Our Approach</span></div>
-  <h2><span class="nb">AI を入れる前に、</span><span class="nb">仕事と人に向き合う。</span></h2>
-  <p class="sub"><span class="nb">「AI で効率化」をうたう提案は増えました。</span><span class="nb">それでも現場で使われずに終わるのは、</span><span class="nb">仕事の実態と、人の事情を見ていないからです。</span></p>
+  <h2><span class="nb">現場の「言いにくい」から、</span><span class="nb">始めます。</span></h2>
+  <p class="sub"><span class="nb">人も時間も限られた会社に、</span><span class="nb">大企業向けのやり方をそのまま当てはめても続きません。</span><span class="nb">だから私たちは、次の3つを守ります。</span></p>
   <ol class="why">
-    <li><div class="ill"><img src="assets/approach1.jpg" width="720" height="720" loading="lazy" alt="散らばった書類を二人で仕分けている絵"></div><b>01</b><h3>棚卸しから始める</h3><p>いきなりツールを選びません。誰が・いつ・何を・なぜしているかを一つずつ書き出し、変える所と残す所を見極めてから手を付けます。</p></li>
-    <li><div class="ill"><img src="assets/approach2.jpg" width="720" height="720" loading="lazy" alt="現場の人と経営者とコンサルタントが図を囲んで話し合う絵"></div><b>02</b><h3>現場に入り込み、合意をつくる</h3><p>外から提案書を渡して終わりにはしません。現場の方と何度も話し、経営と現場、部署と部署のあいだで納得のいく形を一緒につくります。</p></li>
-    <li><div class="ill"><img src="assets/approach3.jpg" width="720" height="720" loading="lazy" alt="水面の下の歯車や人のつながりをランタンで照らす絵"></div><b>03</b><h3>業界と社内の事情まで汲む</h3><p>マニュアル通りに進むのは、仕組みの整った大企業だけです。業界の慣習、取引先との関係、社内のしがらみ。泥臭い部分も前提にして、続けられる形を選びます。</p></li>
+    <li><div class="ill"><img src="assets/approach1.jpg" width="720" height="720" loading="lazy" alt="散らばった書類を二人で仕分けている絵"></div><b>01</b><h3>細かな手間まで、拾い上げる</h3><p>いきなりツールを選びません。誰が・いつ・何を・なぜしているかを一つずつ書き出し、小さな手間や言いにくい困りごとまで拾ってから手を付けます。</p></li>
+    <li><div class="ill"><img src="assets/approach2.jpg" width="720" height="720" loading="lazy" alt="現場の人と経営者とコンサルタントが図を囲んで話し合う絵"></div><b>02</b><h3>無理な変え方は、させない</h3><p>いまの人数・道具・予算で続けられる形を、現場の方と話しながら決めます。急に全部を変えず、納得できた所から一つずつ進めます。</p></li>
+    <li><div class="ill"><img src="assets/approach3.jpg" width="720" height="720" loading="lazy" alt="水面の下の歯車や人のつながりをランタンで照らす絵"></div><b>03</b><h3>言いにくい事情まで、汲み取る</h3><p>マニュアル通りに進むのは、仕組みの整った大企業だけです。業界の慣習、取引先との関係、社内のしがらみ。表に出にくい事情も前提にして、明日からも回る形を選びます。</p></li>
   </ol>
 </div></div></section>
 
+<section class="phil"><div class="w">
+  <div class="sh"><span class="no">02</span><span class="en">Philosophy</span></div>
+  <p class="phil-q"><span class="nb">街の会社が元気なら、</span><br><span class="nb">この国は、まだまだいける。</span></p>
+  <p class="phil-t"><span class="nb">日本の会社のほとんどは、街の小さな会社です。</span><span class="nb">人が足りない、時間がない、詳しい人がいない。</span><span class="nb">その一つひとつを一緒にほどいていけば、</span><span class="nb">街の会社はもっと強くなる。</span><span class="nb">私たちは、その隣で汗をかく会社でいます。</span></p>
+</div></section>
+
 <section><div class="w">
-  <div class="sh"><span class="no">02</span><span class="en">Case</span></div>
+  <div class="sh"><span class="no">03</span><span class="en">Case</span></div>
   <h2>たとえば、こう変わります</h2>
   <p class="sub"><span class="nb">よくあるご相談を、例として並べました。</span><span class="nb">どこから手を付けるかは、無料相談でいっしょに決めます。</span></p>
   <table class="tb cmp">
@@ -79,7 +85,7 @@ INDEX = page("ルミセンズ合同会社", "毎日くり返す仕事を、人�
 </div></section>
 
 <section id="work" class="paper"><div class="w">
-  <div class="sh"><span class="no">03</span><span class="en">Service</span></div>
+  <div class="sh"><span class="no">04</span><span class="en">Service</span></div>
   <h2>お手伝いできること</h2>
   <div class="svc">
     <div><span class="k">A</span><h3>業務の整理と手順書づくり</h3><p>受発注・顧客対応・集計など、毎日くり返す仕事の流れを書き出し、手順と担当を決め直します。外注に出せる形まで整えます。</p></div>
@@ -91,7 +97,7 @@ INDEX = page("ルミセンズ合同会社", "毎日くり返す仕事を、人�
 </div></section>
 
 <section id="tech"><div class="w">
-  <div class="sh"><span class="no">04</span><span class="en">Tools</span></div>
+  <div class="sh"><span class="no">05</span><span class="en">Tools</span></div>
   <h2>新しいシステムは買わず、<br class="pc">いまの道具をつないで動かします</h2>
   <table class="tb tools">
     <thead><tr><th>種類</th><th>道具の例</th><th>使う場面</th></tr></thead>
@@ -107,7 +113,7 @@ INDEX = page("ルミセンズ合同会社", "毎日くり返す仕事を、人�
 </div></section>
 
 <section id="price" class="paper"><div class="w">
-  <div class="sh"><span class="no">05</span><span class="en">Price</span></div>
+  <div class="sh"><span class="no">06</span><span class="en">Price</span></div>
   <h2>最初の1か月で効果を確かめてから、<br class="pc">続けるかを決められます</h2>
   <figure class="stair" aria-label="1か月のお試しで進めること。書き出す、選ぶ、動かす、残すの4段">
     <figcaption>1か月のお試しで進めること</figcaption>
@@ -127,7 +133,7 @@ INDEX = page("ルミセンズ合同会社", "毎日くり返す仕事を、人�
 </div></section>
 
 <section id="ec"><div class="w">
-  <div class="sh"><span class="no">06</span><span class="en">Our own EC</span></div>
+  <div class="sh"><span class="no">07</span><span class="en">Our own EC</span></div>
   <h2>ご提案するのは、自分の事業で<br class="pc">毎日使っている仕組みです</h2>
   <p class="sub">代表は 2020年から、国内と海外のモールで物販と越境 EC を運営しています。</p>
   <table class="tb ec">
@@ -148,7 +154,7 @@ INDEX = page("ルミセンズ合同会社", "毎日くり返す仕事を、人�
 </div></section>
 
 <section id="works" class="paper"><div class="w two">
-  <div><div class="sh"><span class="no">07</span><span class="en">Career</span></div><h2>代表の経歴</h2><p class="side">会社員と、フリーランスの PMO・コンサルタントとして参加したプロジェクトです。お客様の名前は伏せています。</p></div>
+  <div><div class="sh"><span class="no">08</span><span class="en">Career</span></div><h2>代表の経歴</h2><p class="side">会社員と、フリーランスの PMO・コンサルタントとして参加したプロジェクトです。お客様の名前は伏せています。</p></div>
   <ul class="wk">
     <li><span>大手 SIer（会社員）</span>官公庁・防衛関連の案件で、PMO と法人営業。入札の準備から納品・保守まで</li>
     <li><span>エネルギー</span>SAP 稼働後の問い合わせ窓口の運営。問い合わせを分類して FAQ を整え、問い合わせ数を約8割削減</li>
@@ -160,18 +166,19 @@ INDEX = page("ルミセンズ合同会社", "毎日くり返す仕事を、人�
 
 <section id="company"><div class="w two">
   <div>
-    <div class="sh"><span class="no">08</span><span class="en">Message</span></div><h2>代表より</h2>
+    <div class="sh"><span class="no">09</span><span class="en">Message</span></div><h2>代表より</h2>
     <p class="name">川口 凌矢<small>代表社員</small></p>
   </div>
   <div class="msg">
     <p>大手 SIer で官公庁・防衛関連の案件に携わったあと、フリーランスの PMO・コンサルタントとして、エネルギー・自動車・製造・インフラの各社のプロジェクトに参加してきました。</p>
     <p>並行して、自分で越境 EC の事業を運営しています。注文や入金の情報を利益の表へ自動で書き写す、お客様への返信を AI に下書きさせる、発送や問い合わせ対応を手順書にして外注に任せる。どれも、自分の事業で毎日使っている仕組みです。</p>
     <p><span class="nb">お客様に提案するのは、</span><span class="nb">こうして自分で使い、</span><span class="nb">効果を確かめたやり方だけです。</span></p>
+    <p class="msg-end"><span class="nb">無理はさせません。</span><span class="nb">細かいところまで拾って、</span><span class="nb">最後まで一緒にやります。</span></p>
   </div>
 </div></section>
 
 <section id="faq" class="paper"><div class="w two">
-  <div><div class="sh"><span class="no">09</span><span class="en">FAQ</span></div><h2>よくある質問</h2></div>
+  <div><div class="sh"><span class="no">10</span><span class="en">FAQ</span></div><h2>よくある質問</h2></div>
   <dl class="faq">
     <dt>小さい会社や個人事業でも頼めますか。</dt><dd>はい。1つの仕事から、小さく始められます。</dd>
     <dt>打合せはどのように行いますか。</dt><dd>オンラインが中心です。日時はご相談のうえ決めます。夕方以降や土曜日も承ります。</dd>
@@ -181,7 +188,7 @@ INDEX = page("ルミセンズ合同会社", "毎日くり返す仕事を、人�
 </div></section>
 
 <section><div class="w two">
-  <div><div class="sh"><span class="no">10</span><span class="en">Company</span></div><h2>会社概要</h2></div>
+  <div><div class="sh"><span class="no">11</span><span class="en">Company</span></div><h2>会社概要</h2></div>
   <div>
   <dl class="co">
     <dt>商号</dt><dd>ルミセンズ合同会社（Lumiscends LLC）</dd>
@@ -198,7 +205,7 @@ INDEX = page("ルミセンズ合同会社", "毎日くり返す仕事を、人�
 </div></section>
 
 <section id="contact" class="contact"><div class="w">
-  <div class="sh"><span class="no">11</span><span class="en">Contact</span></div>
+  <div class="sh"><span class="no">12</span><span class="en">Contact</span></div>
   <h2>まずは30分、いまの仕事の流れを<br class="pc">お聞かせください</h2>
   <p>下の欄に入れて「メールの画面を開く」を押すと、入れた内容が入ったメールが開きます。そのまま送ってください。わかる所だけで大丈夫です。</p>
   <form id="cf" class="cf" action="mailto:{MAIL}" method="post" enctype="text/plain">
