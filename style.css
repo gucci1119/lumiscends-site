@@ -533,3 +533,19 @@ section{padding-top:96px;padding-bottom:96px}
 @media (min-width:701px) and (max-width:1180px){
  .lead.town::before{background:linear-gradient(90deg,#F5F0E7 0%,#F5F0E7 52%,rgba(245,240,231,.85) 60%,rgba(245,240,231,0) 72%)}
 }
+/* v11.5 スマホのトップに色（文字の後ろは淡いまま・色は端と小物に） */
+.tags{display:none}
+@media (max-width:700px){
+ .lead.town{background:
+   radial-gradient(circle at 105% -4%,rgba(232,176,58,.38) 0,rgba(232,176,58,.16) 34%,rgba(232,176,58,0) 58%),
+   radial-gradient(circle at -12% 52%,rgba(20,38,66,.07) 0,rgba(20,38,66,0) 40%),
+   url(assets/hero_ec_sp_c.jpg?v=1) center bottom/100% auto no-repeat,
+   linear-gradient(180deg,#FFFDF8 0%,#F8F1E6 60%,#F8F1E6 100%)}
+ .lead.town .eyebrow{display:inline-block;background:var(--ink);color:#fff;border-radius:20px;padding:5px 12px 5px 12px;font-size:12px}
+ .lead.town .eyebrow::before{display:none}
+ .lead.town h1 .nb:last-of-type{background:linear-gradient(transparent 62%,rgba(232,176,58,.55) 62%)}
+ .tags{display:flex;flex-wrap:wrap;gap:7px;list-style:none;padding:0;margin:18px 0 0}
+ .tags li{font-size:12.5px;font-weight:700;border-radius:20px;padding:5px 12px}
+ .tags .t1{background:#FBE3CF;color:#9a4a12}.tags .t2{background:#E1EBDA;color:#3d6b2f}.tags .t3{background:#DCE6F3;color:#2c4f86}
+ .tags .t4{background:#F6DCE3;color:#93405a}.tags .t5{background:#FBF0C9;color:#8a5d06}
+}

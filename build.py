@@ -19,7 +19,7 @@ def page(title, desc, body, path=""):
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <link rel="icon" href="assets/favicon.png">
-<link rel="stylesheet" href="style.css?v=11.4">
+<link rel="stylesheet" href="style.css?v=11.5">
 </head>
 <body>
 <header><div class="w">
@@ -53,6 +53,7 @@ INDEX = page("ルミセンズ合同会社", "無理はさせない。取りこ�
     <p class="lede">Amazon・楽天・Shopee などのモールで売る会社の、受注・在庫・出品・問い合わせの手間を、自らも毎日モールで売る目線で、いまの人数と道具のまま一緒に減らします。街の小さな会社のご相談もお受けします。</p>
     <p class="cta"><a class="btn" href="#contact">無料相談（30分）を申し込む</a><a class="tlink" href="#price">進め方と料金</a></p>
     <p class="cta-note">お試し 10万円〜／月額 5万円〜（税別）</p>
+    <ul class="tags" aria-label="減らせる手間の例"><li class="t1">受注</li><li class="t2">在庫</li><li class="t3">出品</li><li class="t4">問い合わせ</li><li class="t5">発送</li></ul>
   </div>
 </div></div>
 
