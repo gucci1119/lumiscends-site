@@ -496,7 +496,7 @@ section{padding-top:96px;padding-bottom:96px}
  .lead.town .hero{padding-bottom:calc(72vw + 8px)}
 }
 /* v11.0 絵を EC の事務所・梱包センターに／仕組みの画面／5つの手順 */
-.lead.town{background:#F5F0E7 url(assets/hero_ec.jpg?v=1) right bottom/auto 100% no-repeat}
+.lead.town{background:#F5F0E7 url(assets/hero_ec.jpg?v=2) right bottom/auto 100% no-repeat}
 .lead.town::before{background:linear-gradient(90deg,#F5F0E7 0%,#F5F0E7 36%,rgba(245,240,231,.7) 46%,rgba(245,240,231,0) 58%)}
 @media (max-width:700px){
  .lead.town{background:#fff url(assets/hero_ec_sp.jpg?v=1) center bottom/100% auto no-repeat}
@@ -527,7 +527,7 @@ section{padding-top:96px;padding-bottom:96px}
 @media (max-width:700px){.steps5{grid-template-columns:1fr;gap:10px}.steps5 li{border-top-width:0;border-left:4px solid var(--ink)}.steps5 li:nth-child(5){border-left-color:var(--gold)}.pit b{display:block;margin:0 0 2px}}
 /* v11.3 PC のトップ：人と棚だけを右に置き、文字にかからないように */
 @media (min-width:701px){
- .lead.town{background:#F5F0E7 url(assets/hero_ec_r.jpg?v=1) right bottom/auto 100% no-repeat}
+ .lead.town{background:#F5F0E7 url(assets/hero_ec_r.jpg?v=2) right bottom/auto 100% no-repeat}
  .lead.town::before{background:linear-gradient(90deg,#F5F0E7 0%,#F5F0E7 44%,rgba(245,240,231,0) 52%)}
 }
 @media (min-width:701px) and (max-width:1180px){
@@ -572,7 +572,7 @@ section{padding-top:96px;padding-bottom:96px}
 @media (max-width:700px){
  .lead.town{background:
    linear-gradient(180deg,rgba(20,38,66,0) 0,rgba(20,38,66,0) 40vw,rgba(20,38,66,.78) 70vw,#142642 88vw),
-   url(assets/hero_ec_r.jpg?v=1) center top/100% auto no-repeat,#142642;border-bottom:0}
+   url(assets/hero_ec_r.jpg?v=2) center top/100% auto no-repeat,#142642;border-bottom:0}
  .lead.town::before{display:none}
  .lead.town .hero{padding-top:62vw;padding-bottom:56px}
  .lead.town .eyebrow{color:var(--gold);background:none;padding:0 0 0 22px;font-size:12.5px;margin-bottom:12px;text-shadow:none}
@@ -590,6 +590,6 @@ section{padding-top:96px;padding-bottom:96px}
 @media (max-width:700px){
  .lead.town{background:
    linear-gradient(180deg,rgba(20,38,66,0) 0,rgba(20,38,66,0) 36vw,rgba(20,38,66,.82) 60vw,#142642 72vw),
-   url(assets/hero_ec_r.jpg?v=1) center top/100% auto no-repeat,#142642}
+   url(assets/hero_ec_r.jpg?v=2) center top/100% auto no-repeat,#142642}
  .lead.town .hero{padding-top:66vw;padding-bottom:48px;min-height:0}
 }

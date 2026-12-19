@@ -20,7 +20,7 @@ def page(title, desc, body, path=""):
 <meta property="og:description" content="{desc}">
 <link rel="icon" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@700;800&text=%E7%84%A1%E7%90%86%E3%81%AF%E3%81%95%E3%81%9B%E3%81%AA%E3%81%84%E3%80%82%E5%8F%96%E3%82%8A%E3%81%93%E3%81%BC%E6%9C%80%E5%BE%8C%E3%81%BE%E3%81%A7%E3%80%81%E4%B8%80%E7%B7%92%E3%81%AB&display=swap">
-<link rel="stylesheet" href="style.css?v=11.8">
+<link rel="stylesheet" href="style.css?v=11.9">
 </head>
 <body>
 <header><div class="w">
