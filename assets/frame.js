@@ -70,14 +70,15 @@
     if (!bs.length) return;
     var swap = !(bs.length > 1 && bs[1].x > bs[0].x + bs[0].w / 2);
     // PC（横並び）は3枚まとめて1本の凸凹の線。スマホ（縦積み）は説明文をまたがないよう、1枚ずつ順に囲む
-    var ds = swap ? bs.map(function (b) { return outline([b], false); }) : [outline(bs, false)];
+    var ds = bs.map(function (b) { return outline([b], false); }); // 1枚ずつ細い線で囲む（つなぎの橋はなし）
     ds.forEach(function (d, i) {
-      ['base', 'glow', 'glow g2'].forEach(function (cls) {
+      ['base', 'glow'].forEach(function (cls) {
         var p = document.createElementNS(NS, 'path');
         p.setAttribute('d', d);
         p.setAttribute('pathLength', '1000');
         p.setAttribute('class', cls);
-        if (cls === 'base') p.style.transitionDelay = (i * 0.8) + 's';
+        if (cls === 'glow') p.style.animationDelay = (2.2 + i * 1.3) + 's';
+        if (cls === 'base') p.style.transitionDelay = (i * 0.45) + 's';
         svg.appendChild(p);
       });
     });

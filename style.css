@@ -472,3 +472,8 @@ section{padding-top:96px;padding-bottom:96px}
  .why-line.still.on .glow.g2{animation-delay:-3.5s}
 }
 @keyframes wflow{0%{stroke-dashoffset:1000;opacity:0}6%{opacity:1}94%{opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+/* v10.5 3本柱の線：細く上品に（1枚ずつ細い線で囲み、光は細い線がうっすら明るくなる程度） */
+.why-line .base{stroke:#E8912F;stroke-width:1.1;opacity:.6;transition-duration:1.6s}
+.why-line .glow{stroke:#F08A24;stroke-width:1.6;stroke-dasharray:140 860;filter:none}
+@keyframes wflow{0%{stroke-dashoffset:1000;opacity:0}10%{opacity:.9}90%{opacity:.9}100%{stroke-dashoffset:0;opacity:0}}
+@media (prefers-reduced-motion:no-preference){.why-line.on .glow{animation-duration:6.5s}}

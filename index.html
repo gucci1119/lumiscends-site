@@ -9,7 +9,7 @@
 <meta property="og:title" content="ルミセンズ合同会社">
 <meta property="og:description" content="無理はさせない。取りこぼさない。最後まで、一緒に。EC モールで売る会社の業務改善と AI・IT 活用を、自らもモールで売る目線で伴走するコンサルティング会社です。街の小さな会社のご相談もお受けします。">
 <link rel="icon" href="assets/favicon.png">
-<link rel="stylesheet" href="style.css?v=10.4">
+<link rel="stylesheet" href="style.css?v=10.5">
 </head>
 <body>
 <header><div class="w">
@@ -283,14 +283,15 @@ var cs=document.querySelectorAll('.cnt');var io2=new IntersectionObserver(functi
     if (!bs.length) return;
     var swap = !(bs.length > 1 && bs[1].x > bs[0].x + bs[0].w / 2);
     // PC（横並び）は3枚まとめて1本の凸凹の線。スマホ（縦積み）は説明文をまたがないよう、1枚ずつ順に囲む
-    var ds = swap ? bs.map(function (b) { return outline([b], false); }) : [outline(bs, false)];
+    var ds = bs.map(function (b) { return outline([b], false); }); // 1枚ずつ細い線で囲む（つなぎの橋はなし）
     ds.forEach(function (d, i) {
-      ['base', 'glow', 'glow g2'].forEach(function (cls) {
+      ['base', 'glow'].forEach(function (cls) {
         var p = document.createElementNS(NS, 'path');
         p.setAttribute('d', d);
         p.setAttribute('pathLength', '1000');
         p.setAttribute('class', cls);
-        if (cls === 'base') p.style.transitionDelay = (i * 0.8) + 's';
+        if (cls === 'glow') p.style.animationDelay = (2.2 + i * 1.3) + 's';
+        if (cls === 'base') p.style.transitionDelay = (i * 0.45) + 's';
         svg.appendChild(p);
       });
     });
