@@ -17,7 +17,7 @@ def page(title, desc, body, path=""):
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <link rel="icon" href="assets/favicon.png">
-<link rel="stylesheet" href="style.css?v=8.4">
+<link rel="stylesheet" href="style.css?v=8.5">
 </head>
 <body>
 <header><div class="w">
@@ -149,7 +149,7 @@ INDEX = page("ルミセンズ合同会社", "毎日くり返す仕事を、人�
   <div><div class="sh"><span class="no">06</span><span class="en">Career</span></div><h2>代表の経歴</h2><p class="side">会社員と、フリーランスの PMO・コンサルタントとして参加したプロジェクトです。お客様の名前は伏せています。</p></div>
   <ul class="wk">
     <li><span>大手 SIer（会社員）</span>官公庁・防衛関連の案件で、PMO と法人営業。入札の準備から納品・保守まで</li>
-    <li><span>エネルギー</span>SAP 稼働後の問い合わせ窓口の運営。問い合わせを分類し、FAQ を整える</li>
+    <li><span>エネルギー</span>SAP 稼働後の問い合わせ窓口の運営。問い合わせを分類して FAQ を整え、問い合わせ数を約8割削減</li>
     <li><span>自動車</span>小型モビリティの新規事業の PMO。実証実験の運営と自治体との調整</li>
     <li><span>製造</span>生産スケジューラ導入の要件定義、Power BI での操業データの分析</li>
     <li><span>インフラの維持管理</span>基幹システム刷新の PMO。全社へのヒアリングと業務フローの作成</li>
