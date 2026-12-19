@@ -477,3 +477,11 @@ section{padding-top:96px;padding-bottom:96px}
 .why-line .glow{stroke:#F08A24;stroke-width:1.6;stroke-dasharray:140 860;filter:none}
 @keyframes wflow{0%{stroke-dashoffset:1000;opacity:0}10%{opacity:.9}90%{opacity:.9}100%{stroke-dashoffset:0;opacity:0}}
 @media (prefers-reduced-motion:no-preference){.why-line.on .glow{animation-duration:6.5s}}
+/* v10.6 スマホのトップ：文字の邪魔にならない淡い商店街の絵を背景に（お店の並びは下だけ） */
+@media (max-width:700px){
+ .lead.town{background:#F9F6EF url(assets/hero_sp.jpg?v=1) center bottom/100% auto no-repeat}
+ .lead.town .hero{padding-bottom:150px}
+}
+/* v10.6 3本柱の光：同時に1つだけ。1枚目→2枚目→3枚目と順に流れる */
+@keyframes wflow3{0%{stroke-dashoffset:1000;opacity:0}3%{opacity:.9}30%{opacity:.9}33.3%{stroke-dashoffset:0;opacity:0}100%{stroke-dashoffset:0;opacity:0}}
+@media (prefers-reduced-motion:no-preference){.why-line.on .glow{animation-name:wflow3;animation-duration:7.5s;animation-timing-function:linear;animation-iteration-count:infinite}}

@@ -77,7 +77,7 @@
         p.setAttribute('d', d);
         p.setAttribute('pathLength', '1000');
         p.setAttribute('class', cls);
-        if (cls === 'glow') p.style.animationDelay = (2.2 + i * 1.3) + 's';
+        if (cls === 'glow') p.style.animationDelay = (2.0 + i * 2.5) + 's'; // 7.5秒で1周：1枚ずつ順に光る
         if (cls === 'base') p.style.transitionDelay = (i * 0.45) + 's';
         svg.appendChild(p);
       });
