@@ -248,3 +248,14 @@ footer{border-top:1px solid var(--line)}
 /* v6.3 幅1000px前後で見出しが「仕事／を、」と折れるのを防ぐ */
 .lead h1{font-size:clamp(30px,3.5vw,46px)}
 @media (max-width:700px){.lead h1{font-size:29px}}
+
+/* v6.4 色の案A：ロゴの金 #E8B03A を差し色に（本人 12/19「色がやっぱいるっぽいね」→「おすすめで」） */
+.eyebrow::before,.en::after,.contact .en::before{background:#E8B03A!important;height:2px!important}
+.lead{background:linear-gradient(180deg,#fbf6ea 0%,#fff 100%)}
+.lead h1 em{background:linear-gradient(transparent 62%,#f7dfa3 62%)}
+.btn::after{color:#E8B03A}
+.facts{background:#fffaf0}.facts dd small{color:#c8921c}
+.tl li:nth-child(2)::before{background:#E8B03A;border-color:#E8B03A}
+.tlink{border-bottom:2px solid #E8B03A}
+.ba-h span:last-child,.ba-r>div:last-child{background:#fdf6e6}
+.contact{background:linear-gradient(180deg,#fff 0%,#fbf3df 100%)}
