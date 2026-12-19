@@ -19,7 +19,7 @@ def page(title, desc, body, path=""):
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <link rel="icon" href="assets/favicon.png">
-<link rel="stylesheet" href="style.css?v=10.2">
+<link rel="stylesheet" href="style.css?v=10.3">
 </head>
 <body>
 <header><div class="w">
@@ -46,7 +46,7 @@ var cs=document.querySelectorAll('.cnt');var io2=new IntersectionObserver(functi
 
 INDEX = page("ルミセンズ合同会社", "無理はさせない。取りこぼさない。最後まで、一緒に。EC モールで売る会社の業務改善と AI・IT 活用を、自らもモールで売る目線で伴走するコンサルティング会社です。街の小さな会社のご相談もお受けします。", f'''
 <main>
-<div class="lead town"><div class="deco" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div class="w hero">
+<div class="lead town"><div class="deco" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><svg class="mlines" aria-hidden="true" viewBox="0 0 375 760" preserveAspectRatio="none"><path d="M-20 150 L395 38" pathLength="1"/><path d="M-20 470 L395 250" pathLength="1"/><path d="M40 790 L395 600" pathLength="1"/><path class="glow" d="M-20 150 L395 38" pathLength="1"/><path class="glow" d="M-20 470 L395 250" pathLength="1"/><path class="glow" d="M40 790 L395 600" pathLength="1"/></svg><div class="w hero">
   <div class="hero-t">
     <p class="eyebrow">EC モール運営の、業務改善と AI・IT 活用</p>
     <h1><span class="nb">無理はさせない。</span><br><span class="nb">取りこぼさない。</span><br><span class="nb">最後まで、一緒に。</span></h1>

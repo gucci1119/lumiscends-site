@@ -436,3 +436,27 @@ section{padding-top:96px;padding-bottom:96px}
  .lead.town .tlink{border-bottom-color:var(--gold)}
  .lead.town .cta-note{color:var(--mut,#6b6b6b)}
 }
+/* v10.3 3本柱：1本の線のペン先（光る点） */
+.why-line .pen{fill:#E8912F;filter:drop-shadow(0 0 5px rgba(232,145,47,.9));transition:opacity .6s}
+/* v10.3 スマホのトップ：薄いオレンジの線3本が順に引かれ、その上を光がゆっくり流れる */
+.mlines{display:none}
+@media (max-width:700px){
+ .lead.town{background:#fff}
+ .mlines{display:block;position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+ .mlines path{fill:none;stroke:#EF9440;stroke-linecap:round;vector-effect:non-scaling-stroke;opacity:.4;stroke-width:1.4}
+ .mlines path:nth-child(2){stroke-width:1.1;opacity:.32}
+ .mlines path:nth-child(3){stroke-width:2;opacity:.38}
+ .mlines path.glow{opacity:0;stroke-width:2.6;stroke-dasharray:.1 .9;filter:drop-shadow(0 0 3px rgba(239,148,64,.8))}
+}
+@media (max-width:700px) and (prefers-reduced-motion:no-preference){
+ .mlines path{stroke-dasharray:1 1;stroke-dashoffset:1;animation:mdraw 1.4s cubic-bezier(.3,.6,.2,1) forwards}
+ .mlines path:nth-child(1){animation-delay:.3s}
+ .mlines path:nth-child(2){animation-delay:.7s}
+ .mlines path:nth-child(3){animation-delay:1.1s}
+ .mlines path.glow{stroke-dasharray:.1 .9;stroke-dashoffset:1.1;animation:mflow 5.5s linear infinite}
+ .mlines path.glow:nth-child(4){animation-delay:2s}
+ .mlines path.glow:nth-child(5){animation-delay:3.6s}
+ .mlines path.glow:nth-child(6){animation-delay:5.1s}
+}
+@keyframes mdraw{to{stroke-dashoffset:0}}
+@keyframes mflow{0%{stroke-dashoffset:1.1;opacity:0}8%{opacity:.85}85%{opacity:.85}100%{stroke-dashoffset:.05;opacity:0}}
