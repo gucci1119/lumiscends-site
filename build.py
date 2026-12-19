@@ -17,7 +17,7 @@ def page(title, desc, body, path=""):
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <link rel="icon" href="assets/favicon.png">
-<link rel="stylesheet" href="style.css?v=7.1">
+<link rel="stylesheet" href="style.css?v=7.2">
 </head>
 <body>
 <header><div class="w">
@@ -30,7 +30,8 @@ def page(title, desc, body, path=""):
 (function(){{if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 var els=document.querySelectorAll('section .w, .facts .w');document.documentElement.classList.add('js');
 var io=new IntersectionObserver(function(es){{es.forEach(function(e){{if(e.isIntersecting){{e.target.classList.add('in');io.unobserve(e.target);}}}});}},{{rootMargin:'0px 0px -8% 0px'}});
-els.forEach(function(el){{el.classList.add('rv');io.observe(el);}});}})();
+els.forEach(function(el){{el.classList.add('rv');io.observe(el);}});
+var cs=document.querySelectorAll('.cnt');var io2=new IntersectionObserver(function(es){{es.forEach(function(e){{if(!e.isIntersecting)return;io2.unobserve(e.target);var el=e.target,to=+el.dataset.to,t0=null;function st(t){{if(!t0)t0=t;var k=Math.min(1,(t-t0)/1200);el.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(st);}}el.textContent='0';requestAnimationFrame(st);}});}},{{threshold:.6}});cs.forEach(function(c){{io2.observe(c);}});}})();
 </script>
 </body>
 </html>
@@ -46,14 +47,30 @@ INDEX = page("ルミセンズ合同会社", "毎日くり返す仕事を、人�
     <p class="cta"><a class="btn" href="mailto:{MAIL}?subject=%E7%84%A1%E6%96%99%E7%9B%B8%E8%AB%87%E3%81%AE%E3%81%94%E4%BE%9D%E9%A0%BC">無料相談（30分）を申し込む</a><a class="tlink" href="#price">進め方と料金を見る</a></p>
     <p class="cta-note">お試し 10万円〜／月額 5万円〜（税別）</p>
   </div>
-  <figure class="hero-fig"><img src="assets/flow.svg" alt="いまの流れ（人が書き写し、人が集計し、担当が休むと止まる）が、仕組みにした後（自動で表へ入り、毎朝の集計が届き、人は確認と判断だけ）に変わる図"></figure>
+  <figure class="hero-fig sys" aria-label="仕組みにした後の流れの例。注文や問い合わせが自動で表へ入り、毎朝の集計が届き、人は確認と判断だけをする">
+    <div class="sys-h"><span class="live"></span><span class="mono">仕組みにした後の流れ（例）</span></div>
+    <ol class="pipe">
+      <li style="--i:0"><code>MAIL / FORM</code><b>注文・問い合わせが届く</b></li>
+      <li style="--i:1"><code>GAS / API</code><b>自動で表へ入る</b></li>
+      <li style="--i:2"><code>SHEETS</code><b>毎朝の集計が届く</b></li>
+      <li style="--i:3"><code>HUMAN</code><b>人は確認と判断だけ</b></li>
+    </ol>
+    <table class="mini" aria-hidden="true">
+      <thead><tr><th>受付</th><th>内容</th><th>状態</th></tr></thead>
+      <tbody>
+        <tr style="--r:0"><td class="mono">09:02</td><td>注文（メール）</td><td><span class="st ok">表へ転記</span></td></tr>
+        <tr style="--r:1"><td class="mono">09:15</td><td>問い合わせ（フォーム）</td><td><span class="st ai">AI が下書き</span></td></tr>
+        <tr style="--r:2"><td class="mono">09:31</td><td>注文（EC 画面）</td><td><span class="st ok">表へ転記</span></td></tr>
+      </tbody>
+    </table>
+  </figure>
 </div></div>
 
 <div class="facts"><div class="w">
   <dl>
-    <div><dt>問い合わせ数の削減</dt><dd><small>約</small>8<small>割</small></dd><p>大手エネルギー会社の問い合わせ窓口</p></div>
-    <div><dt>担当案件の最高落札額</dt><dd><small>約</small>6<small>億円</small></dd><p>官公庁・防衛関連の大型案件</p></div>
-    <div><dt>自社 EC の運営</dt><dd>7<small>か国</small></dd><p>手順書づくりと外注化、AI での自動化</p></div>
+    <div><dt>問い合わせ数の削減</dt><dd><small>約</small><span class="cnt" data-to="8">8</span><small>割</small></dd><p>大手エネルギー会社の問い合わせ窓口</p></div>
+    <div><dt>担当案件の最高落札額</dt><dd><small>約</small><span class="cnt" data-to="6">6</span><small>億円</small></dd><p>官公庁・防衛関連の大型案件</p></div>
+    <div><dt>自社 EC の運営</dt><dd><span class="cnt" data-to="7">7</span><small>か国</small></dd><p>手順書づくりと外注化、AI での自動化</p></div>
   </dl>
 </div></div>
 
@@ -78,6 +95,29 @@ INDEX = page("ルミセンズ合同会社", "毎日くり返す仕事を、人�
     <div><h3>プロジェクトの推進（PMO）</h3><p>新規事業やシステム導入のプロジェクトで、工程と課題の管理、会議の進行、関係者との調整を受け持ちます。</p></div>
   </div>
   <p class="scope-line"><b>お受けしないこと</b>大きなシステム開発の一括請負／常駐での作業</p>
+</div></section>
+
+<section id="tech"><div class="w">
+  <p class="en">Technology</p><h2>使う道具と、仕組みの組み立て</h2>
+  <p class="sub">新しいシステムは買わず、いまお使いの道具をつないで動かします。</p>
+  <div class="layers">
+    <div style="--i:0"><code>INPUT</code><b>集める</b><small>メール・フォーム・注文画面</small></div>
+    <div style="--i:1"><code>FLOW</code><b>つなぐ</b><small>GAS・各種 API</small></div>
+    <div style="--i:2"><code>DATA</code><b>貯める</b><small>スプレッドシート・Excel</small></div>
+    <div style="--i:3"><code>AI</code><b>下書きする</b><small>生成 AI</small></div>
+    <div style="--i:4"><code>HUMAN</code><b>確かめる</b><small>通知を見て人が判断</small></div>
+  </div>
+  <div class="tbl-wrap"><table class="tools">
+    <thead><tr><th>種類</th><th>道具の例</th><th>使う場面</th></tr></thead>
+    <tbody>
+      <tr><td>表計算</td><td>Google スプレッドシート・Excel</td><td>台帳・集計・一覧</td></tr>
+      <tr><td>自動化</td><td>Google Apps Script（GAS）・各種 API</td><td>転記・集計・通知を自動で回す</td></tr>
+      <tr><td>生成 AI</td><td>ChatGPT・Claude など</td><td>返信の下書き・問い合わせの分類・要約</td></tr>
+      <tr><td>見える化</td><td>Power BI・スプレッドシートのグラフ</td><td>売上や作業の数字を毎朝見られる形に</td></tr>
+      <tr><td>共有</td><td>Google ドライブ・手順書</td><td>担当が替わっても回るように残す</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">道具は例です。いまお使いのものを優先し、合わないものは無理に入れません。</p>
 </div></section>
 
 <section id="price"><div class="w">

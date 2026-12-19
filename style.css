@@ -475,3 +475,81 @@ nav a.navcta:hover{background:var(--blue);border-color:var(--blue)}
   .facts dd{font-size:56px}
   .tl-y{font-size:34px}
 }
+
+/* v7.2 動きと表で IT らしさを（本人 12/19「gisium.ai みたいに、動きを入れたり、表を入れたり。ITっぽさをちょっと出して」）
+   取り入れた動き：点の線を光が渡る・点が脈打つ・図の箱が順に光る・点線が流れる・数字が数え上がる。等幅の英字ラベル。動きを減らす設定の人には止める */
+:root{--mono:"SF Mono",Menlo,Consolas,"Roboto Mono",monospace}
+.mono,code{font-family:var(--mono)}
+.en{font-family:var(--mono);font-size:13px;letter-spacing:.06em}
+.en::before{content:"/";color:var(--gold);margin-right:-6px}
+/* 最初の帯：うすい方眼 */
+.lead{background-color:#fff;background-image:linear-gradient(rgba(11,42,99,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(11,42,99,.05) 1px,transparent 1px);background-size:32px 32px}
+/* 動く仕組みの図 */
+.sys{padding:24px 26px 22px}
+.sys-h{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--sub);margin-bottom:16px}
+.live{width:9px;height:9px;border-radius:50%;background:#22c55e;animation:pulse 2.4s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(34,197,94,.45)}70%,100%{box-shadow:0 0 0 10px rgba(34,197,94,0)}}
+.pipe{list-style:none;margin:0;padding:0 0 0 22px;position:relative;display:grid;gap:10px}
+.pipe::before{content:"";position:absolute;left:5px;top:12px;bottom:12px;width:2px;background:linear-gradient(180deg,var(--blue) 0 4px,transparent 4px 10px) 0 0/2px 10px repeat-y;animation:flw .8s linear infinite}
+@keyframes flw{to{background-position:0 10px}}
+.pipe li{position:relative;display:flex;align-items:center;gap:14px;border:1px solid var(--line);border-radius:10px;padding:11px 14px;background:#fff;animation:lay 6s infinite;animation-delay:calc(var(--i)*1.5s)}
+.pipe li::before{content:"";position:absolute;left:-21px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:#fff;border:2px solid var(--blue)}
+.pipe code{font-size:10.5px;letter-spacing:.06em;color:var(--blue);background:var(--sky);border-radius:4px;padding:3px 7px;min-width:86px;text-align:center}
+.pipe b{font-size:14px;color:var(--navy)}
+@keyframes lay{0%,100%{border-color:var(--line);box-shadow:none}6%{border-color:var(--blue);box-shadow:0 0 0 3px rgba(31,95,224,.12)}22%{border-color:var(--line);box-shadow:none}}
+.mini{width:100%;border-collapse:collapse;margin-top:18px;font-size:12.5px}
+.mini th{text-align:left;font-weight:600;color:var(--mute);font-size:11px;letter-spacing:.06em;padding:0 8px 6px;border-bottom:1px solid var(--line)}
+.mini td{padding:8px;border-bottom:1px solid var(--line);color:var(--ink)}
+.mini td.mono{color:var(--sub);font-size:11.5px}
+.mini tbody tr{animation:row 9s infinite;animation-delay:calc(var(--r)*.9s)}
+@keyframes row{0%{opacity:0;transform:translateY(6px)}6%,88%{opacity:1;transform:none}96%,100%{opacity:0}}
+.st{display:inline-block;font-size:11px;font-weight:600;border-radius:999px;padding:2px 10px}
+.st.ok{background:#e3f6ea;color:#147a3d}
+.st.ai{background:#fff3c4;color:#8a6200}
+/* お手伝いのカード：頭の点の線を光が渡る */
+#work .svc>div::before{width:auto;height:8px;border-radius:0;background:radial-gradient(circle,#c6d3ea 1.2px,transparent 1.7px) 0 50%/10px 8px repeat-x!important}
+#work .svc>div{position:relative}
+#work .svc>div::after{content:"";position:absolute;left:32px;right:32px;top:34px;height:8px;background:radial-gradient(circle,var(--blue) 1.8px,transparent 2.2px) 0 50%/10px 8px repeat-x;-webkit-mask:linear-gradient(90deg,transparent,#000 45%,#000 55%,transparent) -70% 0/40% 100% no-repeat;mask:linear-gradient(90deg,transparent,#000 45%,#000 55%,transparent) -70% 0/40% 100% no-repeat;animation:swp 6s linear infinite;animation-delay:calc(var(--k,0)*1.5s)}
+#work .svc>div:nth-child(2){--k:1}#work .svc>div:nth-child(3){--k:2}#work .svc>div:nth-child(4){--k:3}
+#work .svc>div:nth-child(2)::after,#work .svc>div:nth-child(3)::after{background:radial-gradient(circle,#e0a000 1.8px,transparent 2.2px) 0 50%/10px 8px repeat-x}
+@keyframes swp{0%{-webkit-mask-position:-70% 0;mask-position:-70% 0}40%,100%{-webkit-mask-position:170% 0;mask-position:170% 0}}
+/* 使う道具と仕組み：濃い地に方眼 */
+#tech{background-color:#071c45;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:40px 40px;color:#dfe7f5;border:0}
+#tech h2{color:#fff}
+#tech .en{color:#8fb0ff}
+#tech .sub{color:#b5c3dd}
+#tech .note{color:#8a9bbb;margin-top:16px}
+.layers{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:40px 0 44px}
+.layers::before{content:"";position:absolute;left:4%;right:4%;top:50%;height:2px;background:linear-gradient(90deg,#5b82e6 0 4px,transparent 4px 10px) 0 0/10px 2px repeat-x;animation:flwx .8s linear infinite}
+@keyframes flwx{to{background-position:10px 0}}
+.layers>div{position:relative;display:flex;flex-direction:column;gap:4px;border:1px solid rgba(255,255,255,.16);border-radius:12px;background:#0b2a63;padding:18px 16px 16px;animation:layd 7.5s infinite;animation-delay:calc(var(--i)*1.5s)}
+.layers code{font-size:11px;letter-spacing:.1em;color:var(--yel)}
+.layers b{font-size:17px;color:#fff}
+.layers small{font-size:12.5px;color:#aebbd6;line-height:1.6}
+@keyframes layd{0%,100%{border-color:rgba(255,255,255,.16);background:#0b2a63}5%{border-color:var(--yel);background:#123677}20%{border-color:rgba(255,255,255,.16);background:#0b2a63}}
+.tbl-wrap{overflow-x:auto;border-radius:14px;border:1px solid rgba(255,255,255,.16)}
+.tools{width:100%;border-collapse:collapse;font-size:14.5px;min-width:620px}
+.tools th{text-align:left;font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.08em;color:var(--yel);background:rgba(255,255,255,.05);padding:14px 20px}
+.tools td{padding:15px 20px;border-top:1px solid rgba(255,255,255,.1);color:#dfe7f5;vertical-align:top}
+.tools td:first-child{font-weight:700;color:#fff;white-space:nowrap}
+.tools tbody tr{transition:background .25s}
+.tools tbody tr:hover{background:rgba(255,255,255,.05)}
+/* 料金：つなぎの線が流れる・お試しの点が脈打つ */
+#price .tl::before{background:linear-gradient(90deg,var(--navy) 0 4px,transparent 4px 10px) 0 0/10px 2px repeat-x;animation:flwx .8s linear infinite}
+#price .tl li:nth-child(2)::before{animation:pulsey 2.4s ease-out infinite}
+@keyframes pulsey{0%{box-shadow:0 0 0 0 rgba(255,204,26,.6)}70%,100%{box-shadow:0 0 0 12px rgba(255,204,26,0)}}
+/* カードを持ち上げる */
+#work .svc>div,#price .tl li{transition:transform .3s,box-shadow .3s}
+#work .svc>div:hover{transform:translateY(-4px);box-shadow:0 20px 36px -24px rgba(0,0,0,.5)}
+@media (max-width:900px){
+  .layers{grid-template-columns:1fr 1fr}
+  .layers::before{display:none}
+}
+@media (max-width:700px){
+  .layers{grid-template-columns:1fr}
+  .sys{padding:18px 16px}
+  .pipe code{min-width:74px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}

@@ -9,7 +9,7 @@
 <meta property="og:title" content="個人情報の取り扱い｜ルミセンズ合同会社">
 <meta property="og:description" content="ルミセンズ合同会社の個人情報の取り扱いについて。">
 <link rel="icon" href="assets/favicon.png">
-<link rel="stylesheet" href="style.css?v=7.1">
+<link rel="stylesheet" href="style.css?v=7.2">
 </head>
 <body>
 <header><div class="w">
@@ -35,7 +35,8 @@
 (function(){if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 var els=document.querySelectorAll('section .w, .facts .w');document.documentElement.classList.add('js');
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'});
-els.forEach(function(el){el.classList.add('rv');io.observe(el);});})();
+els.forEach(function(el){el.classList.add('rv');io.observe(el);});
+var cs=document.querySelectorAll('.cnt');var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io2.unobserve(e.target);var el=e.target,to=+el.dataset.to,t0=null;function st(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/1200);el.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(st);}el.textContent='0';requestAnimationFrame(st);});},{threshold:.6});cs.forEach(function(c){io2.observe(c);});})();
 </script>
 </body>
 </html>
