@@ -485,3 +485,8 @@ section{padding-top:96px;padding-bottom:96px}
 /* v10.6 3本柱の光：同時に1つだけ。1枚目→2枚目→3枚目と順に流れる */
 @keyframes wflow3{0%{stroke-dashoffset:1000;opacity:0}3%{opacity:.9}30%{opacity:.9}33.3%{stroke-dashoffset:0;opacity:0}100%{stroke-dashoffset:0;opacity:0}}
 @media (prefers-reduced-motion:no-preference){.why-line.on .glow{animation-name:wflow3;animation-duration:7.5s;animation-timing-function:linear;animation-iteration-count:infinite}}
+/* v10.7 スマホのトップ：地は白・光る線は外す（文字の邪魔をしない）・淡いお店の絵だけ下に */
+@media (max-width:700px){
+ .lead.town{background:#fff url(assets/hero_sp.jpg?v=2) center bottom/100% auto no-repeat}
+ .mlines{display:none!important}
+}
