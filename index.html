@@ -9,7 +9,7 @@
 <meta property="og:title" content="ルミセンズ合同会社">
 <meta property="og:description" content="無理はさせない。取りこぼさない。最後まで、一緒に。EC モールで売る会社の業務改善と AI・IT 活用を、自らもモールで売る目線で伴走するコンサルティング会社です。街の小さな会社のご相談もお受けします。">
 <link rel="icon" href="assets/favicon.png">
-<link rel="stylesheet" href="style.css?v=10.3">
+<link rel="stylesheet" href="style.css?v=10.4">
 </head>
 <body>
 <header><div class="w">
@@ -211,8 +211,8 @@ els.forEach(function(el){el.classList.add('rv');io.observe(el);});
 var cs=document.querySelectorAll('.cnt');var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io2.unobserve(e.target);var el=e.target,to=+el.dataset.to,t0=null;function st(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/1200);el.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(st);}el.textContent='0';requestAnimationFrame(st);});},{threshold:.6});cs.forEach(function(c){io2.observe(c);});})();
 </script>
 <script>
-// 3本柱の絵：1本のオレンジの線が、光る点をペン先にして1枚目を一周し、
-// そのまま2枚目へ渡って一周し、3枚目へ…と、通った跡を残しながら進む演出
+// 3本柱の絵：3枚をまとめて1本の凸凹の線で囲み、その上を光がずっと流れ続ける演出
+// （線は最初にすっと引かれ、その後は光が線に沿って回り続ける）
 (function () {
   var ol = document.querySelector('.why');
   if (!ol) return;
@@ -223,53 +223,57 @@ var cs=document.querySelectorAll('.cnt');var io2=new IntersectionObserver(functi
   svg.setAttribute('class', 'why-line');
   svg.setAttribute('aria-hidden', 'true');
   wrap.appendChild(svg);
-  var PAD = 9, R = 12, SPEED = 1150; // 線の速さ（px／秒）
-  var played = false, raf = 0;
+  var PAD = 9, R = 12, NECK = 11; // 枠の余白・角の丸み・絵と絵をつなぐ細い所の半分の太さ
+  var played = false;
 
   function box(el, o) {
     var b = el.getBoundingClientRect();
     return { x: b.left - o.left - PAD, y: b.top - o.top - PAD, w: b.width + PAD * 2, h: b.height + PAD * 2 };
   }
-  // 1つの枠を一周する線の部品。最初の部品は「つなぐ側の辺」（入口 s → 出口 e）
-  // 横並び（PC）は上の辺、縦積み（スマホ）は左の辺がつなぐ側
-  function ring(b, dir) {
-    var x = b.x, y = b.y, w = b.w, h = b.h, r = R;
-    if (dir === 'h') {
-      return {
-        s: [x + r, y], e: [x + w - r, y],
-        P: [['L', x + w - r, y], ['Q', x + w, y, x + w, y + r], ['L', x + w, y + h - r], ['Q', x + w, y + h, x + w - r, y + h],
-            ['L', x + r, y + h], ['Q', x, y + h, x, y + h - r], ['L', x, y + r], ['Q', x, y, x + r, y]]
-      };
-    }
-    return {
-      s: [x, y + r], e: [x, y + h - r],
-      P: [['L', x, y + h - r], ['Q', x, y + h, x + r, y + h], ['L', x + w - r, y + h], ['Q', x + w, y + h, x + w, y + h - r],
-          ['L', x + w, y + r], ['Q', x + w, y, x + w - r, y], ['L', x + r, y], ['Q', x, y, x, y + r]]
-    };
-  }
-  function cmd(c) { return c[0] + c.slice(1).join(' '); }
-
-  function pathD(bs, dir) {
-    var d = '';
-    bs.forEach(function (b, i) {
-      var g = ring(b, dir), last = i === bs.length - 1;
-      if (i === 0) {
-        // 1枚目：出口から始めて一周し、出口に戻る
-        d += 'M' + g.e.join(' ');
-        g.P.slice(1).concat([g.P[0]]).forEach(function (c) { d += cmd(c); });
-      } else {
-        // 前の枠の出口から、この枠の入口へ渡る
-        d += 'L' + g.s.join(' ');
-        g.P.forEach(function (c) { d += cmd(c); });
-        // 次がある時は、つなぐ側の辺をなぞって出口へ（一度引いた線の上を通るので見た目は1本のまま）
-        if (!last) d += cmd(g.P[0]);
+  // 横並びの枠を、上の辺→つなぎ目で下がる→次の上の辺…と回り、下の辺を戻って閉じる凸凹の線
+  // 縦積み（スマホ）は x と y を入れ替えて同じ作り方をし、最後に戻す
+  function outline(bs, swap) {
+    var S = swap ? function (p) { return [p[1], p[0]]; } : function (p) { return p; };
+    var B = bs.map(function (b) { return swap ? { x: b.y, y: b.x, w: b.h, h: b.w } : b; });
+    var r = R, d = [], n = B.length;
+    function M(p) { d.push('M' + S(p).join(' ')); }
+    function L(p) { d.push('L' + S(p).join(' ')); }
+    function Q(c, p) { d.push('Q' + S(c).join(' ') + ' ' + S(p).join(' ')); }
+    function mid(i) { var a = B[i], c = B[i + 1]; return ((a.y + a.h / 2) + (c.y + c.h / 2)) / 2; }
+    var b0 = B[0];
+    M([b0.x + r, b0.y]);
+    B.forEach(function (b, i) {
+      L([b.x + b.w - r, b.y]);
+      Q([b.x + b.w, b.y], [b.x + b.w, b.y + r]);
+      if (i < n - 1) {
+        var m = mid(i), c = B[i + 1];
+        L([b.x + b.w, m - NECK]);
+        L([c.x, m - NECK]);
+        L([c.x, c.y + r]);
+        Q([c.x, c.y], [c.x + r, c.y]);
       }
     });
-    return d;
+    var bl = B[n - 1];
+    L([bl.x + bl.w, bl.y + bl.h - r]);
+    Q([bl.x + bl.w, bl.y + bl.h], [bl.x + bl.w - r, bl.y + bl.h]);
+    for (var i = n - 1; i >= 0; i--) {
+      var b = B[i];
+      L([b.x + r, b.y + b.h]);
+      Q([b.x, b.y + b.h], [b.x, b.y + b.h - r]);
+      if (i > 0) {
+        var m2 = mid(i - 1), a = B[i - 1];
+        L([b.x, m2 + NECK]);
+        L([a.x + a.w, m2 + NECK]);
+        L([a.x + a.w, a.y + a.h - r]);
+        Q([a.x + a.w, a.y + a.h], [a.x + a.w - r, a.y + a.h]);
+      }
+    }
+    L([b0.x, b0.y + r]);
+    Q([b0.x, b0.y], [b0.x + r, b0.y]);
+    return d.join('') + 'Z';
   }
 
   function build(animate) {
-    cancelAnimationFrame(raf);
     while (svg.firstChild) svg.removeChild(svg.firstChild);
     var o = wrap.getBoundingClientRect();
     svg.setAttribute('width', o.width);
@@ -277,31 +281,27 @@ var cs=document.querySelectorAll('.cnt');var io2=new IntersectionObserver(functi
     svg.setAttribute('viewBox', '0 0 ' + o.width + ' ' + o.height);
     var bs = [].slice.call(ol.querySelectorAll('.ill')).map(function (el) { return box(el, o); });
     if (!bs.length) return;
-    var dir = bs.length > 1 && bs[1].x > bs[0].x + bs[0].w / 2 ? 'h' : 'v';
-    var p = document.createElementNS(NS, 'path');
-    p.setAttribute('d', pathD(bs, dir));
-    svg.appendChild(p);
-    var len = p.getTotalLength();
-    p.style.strokeDasharray = len + ' ' + len;
-    if (!animate) { p.style.strokeDashoffset = 0; return; }
-    p.style.strokeDashoffset = len;
-    var dot = document.createElementNS(NS, 'circle');
-    dot.setAttribute('class', 'pen');
-    dot.setAttribute('r', 4.5);
-    svg.appendChild(dot);
-    var dur = len / SPEED * 1000, t0 = null;
-    function step(t) {
-      if (t0 === null) t0 = t;
-      var k = Math.min(1, (t - t0) / dur);
-      var at = len * k;
-      p.style.strokeDashoffset = len - at;
-      var pt = p.getPointAtLength(at);
-      dot.setAttribute('cx', pt.x);
-      dot.setAttribute('cy', pt.y);
-      if (k < 1) { raf = requestAnimationFrame(step); }
-      else { dot.style.opacity = 0; }
+    var swap = !(bs.length > 1 && bs[1].x > bs[0].x + bs[0].w / 2);
+    // PC（横並び）は3枚まとめて1本の凸凹の線。スマホ（縦積み）は説明文をまたがないよう、1枚ずつ順に囲む
+    var ds = swap ? bs.map(function (b) { return outline([b], false); }) : [outline(bs, false)];
+    ds.forEach(function (d, i) {
+      ['base', 'glow', 'glow g2'].forEach(function (cls) {
+        var p = document.createElementNS(NS, 'path');
+        p.setAttribute('d', d);
+        p.setAttribute('pathLength', '1000');
+        p.setAttribute('class', cls);
+        if (cls === 'base') p.style.transitionDelay = (i * 0.8) + 's';
+        svg.appendChild(p);
+      });
+    });
+    svg.classList.toggle('still', !animate);
+    if (animate) {
+      svg.classList.remove('on');
+      svg.getBoundingClientRect();
+      requestAnimationFrame(function () { svg.classList.add('on'); });
+    } else {
+      svg.classList.add('on');
     }
-    raf = requestAnimationFrame(step);
   }
   function start() {
     if (played) return;
@@ -313,7 +313,7 @@ var cs=document.querySelectorAll('.cnt');var io2=new IntersectionObserver(functi
   } else {
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
-        if (e.isIntersecting) { io.disconnect(); setTimeout(start, 500); }
+        if (e.isIntersecting) { io.disconnect(); setTimeout(start, 400); }
       });
     }, { threshold: 0.35 });
     io.observe(ol);
@@ -322,6 +322,7 @@ var cs=document.querySelectorAll('.cnt');var io2=new IntersectionObserver(functi
   window.addEventListener('resize', function () {
     if (!played) return;
     clearTimeout(rt);
+    // 大きさが変わったら引き直す（光は流れ続け、線を引く動きだけ省く）
     rt = setTimeout(function () { build(false); }, 150);
   });
 })();
