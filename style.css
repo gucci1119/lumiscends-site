@@ -280,3 +280,6 @@ p,td,th,li,dt,dd{word-break:auto-phrase;text-wrap:pretty}
 @keyframes ill-pop{to{opacity:1;transform:none}}
 /* v8.8 数字の帯は2つ */
 @media (min-width:701px){.facts dl{grid-template-columns:repeat(2,minmax(0,300px))}}
+/* v8.9 3本柱は ChatGPT で作った絵 */
+.why .ill{background:#f6f3ee;padding:0;overflow:hidden}
+.why .ill img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
