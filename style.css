@@ -345,3 +345,46 @@ section:has(.co) .co dt,section:has(.co) .co dd{border-color:var(--sky2)}
   .hero-fig{box-shadow:12px 12px 0 var(--navy)}
 }
 #work .svc h3::before{display:none}
+
+/* v6.9 もうちょいパキッとした色（本人 12/19）：くすみ・ぼかしをやめ、鮮やかな紺・青・山吹の面をはっきり切り替える */
+:root{--navy:#0b2a63;--navy2:#0b2a63;--blue:#1f5fe0;--gold:#f5b400;--gold2:#d99a00;--cream:#fff3c4;--sky:#e6efff;--sky2:#c6d8ff}
+header{border-top:4px solid var(--gold)}
+.lead{background:#fff}
+.lead h1 em{background:linear-gradient(transparent 60%,#ffd84d 60%)}
+.hero-fig{box-shadow:22px 22px 0 var(--blue)}
+.eyebrow{color:var(--blue)!important}
+.en{color:var(--blue)}
+.eyebrow::before,.en::after,.contact .en::before{background:var(--gold)!important;height:3px!important}
+.btn{background:var(--navy)}
+.btn:hover{background:var(--blue)}
+.tlink{border-bottom:3px solid var(--gold)}
+/* 実績の数字 */
+.facts dl>div+div{border-left-color:#24468a}
+.facts p{color:#b9c8e6}
+/* 事例 */
+.ba{border-top:3px solid var(--navy)}
+.ba-r>div:last-child{background:#fff7d6}
+.ba-r>div:last-child::before{color:var(--blue);background:var(--sky)}
+/* お手伝い：山吹の地に白いカード */
+#work .svc>div,#work .svc>div:nth-child(2n){border-top-color:var(--navy)!important;box-shadow:none}
+#work .svc>div:nth-child(2),#work .svc>div:nth-child(3){border-top-color:var(--blue)!important}
+.scope-line{border-top-color:#ecd47a}
+/* 料金 */
+#price .tl li{box-shadow:none;border:1px solid var(--sky2)}
+#price .tl li:nth-child(2){border-color:var(--navy)}
+/* 領域：白い地に青い点 */
+#works{background:#fff}
+#works .wk li{border-color:var(--line)}
+.wk span::before{background:var(--blue)}
+/* 代表より：鮮やかな青の帯 */
+#company{background:var(--blue)}
+#company .name small{color:#cfdcff}
+#company .msg p{color:#eef3ff}
+#company .msg p:last-child{color:#ffd84d}
+#company .en::after{background:var(--gold)!important}
+/* よくある質問：山吹の薄い地 */
+#faq .faq dd{border-color:#ecd47a}
+/* 問い合わせ・一番下 */
+.contact p,.contact .note,.contact .note a,.contact .mailtxt{color:#d3def5!important}
+.contact .btn:hover{background:#ffc933}
+footer{background:#071c45;color:#9fb1d6}
