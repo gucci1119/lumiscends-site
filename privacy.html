@@ -158,6 +158,16 @@ var cs=document.querySelectorAll('.cnt');var io2=new IntersectionObserver(functi
     rt = setTimeout(function () { build(false); }, 150);
   });
 })();
+
+// 開いた時・読み直した時・戻ってきた時は、いつも一番上から見せる（ブラウザが前の位置を覚えて下から始まるのを止める）
+(function () {
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+  function top() { window.scrollTo(0, 0); }
+  top();
+  window.addEventListener('load', top);
+  window.addEventListener('pageshow', function (e) { if (e.persisted) top(); });
+})();
 </script>
 </body>
 </html>
