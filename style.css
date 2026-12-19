@@ -257,3 +257,11 @@ p,td,th,li,dt,dd{word-break:auto-phrase;text-wrap:pretty}
 .lead.dark .btn{background:var(--gold);color:var(--ink);box-shadow:none}
 .lead.dark .tlink{color:#fff}
 @media (max-width:700px){.lead.dark::before{background:rgba(13,26,47,.72)}}
+/* v8.6 私たちのやり方（3つの違い） */
+.why{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.why li{border-top:3px solid var(--ink);padding:22px 0 0}
+.why b{display:block;font-family:var(--num);font-size:14px;color:var(--gold-t);letter-spacing:.08em}
+.why b::after{content:"";display:block;width:24px;height:2px;background:var(--gold);margin-top:6px}
+.why h3{margin:14px 0 10px;font-size:20px;line-height:1.5;color:var(--ink)}
+.why p{margin:0;color:var(--sub);font-size:15px;line-height:1.9}
+@media (max-width:700px){.why{grid-template-columns:1fr;gap:24px}}
