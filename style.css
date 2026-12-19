@@ -549,3 +549,13 @@ section{padding-top:96px;padding-bottom:96px}
  .tags .t1{background:#FBE3CF;color:#9a4a12}.tags .t2{background:#E1EBDA;color:#3d6b2f}.tags .t3{background:#DCE6F3;color:#2c4f86}
  .tags .t4{background:#F6DCE3;color:#93405a}.tags .t5{background:#FBF0C9;color:#8a5d06}
 }
+/* v11.6 スマホ：オレンジの光をやめ、キャッチを紺の帯に白の大きな文字で */
+@media (max-width:700px){
+ .lead.town{background:url(assets/hero_ec_sp_c.jpg?v=1) center bottom/100% auto no-repeat,#F8F1E6}
+ .lead.town .hero{padding-top:28px}
+ .lead.town .eyebrow{background:none;color:var(--ink);padding:0 0 0 22px;font-size:12.5px;margin-bottom:14px}
+ .lead.town .eyebrow::before{display:block}
+ .lead.town h1{background:var(--ink);color:#fff;text-shadow:none;margin:0 calc(50% - 50vw) 26px;padding:30px 24px 32px;font-size:min(36px,9.4vw);line-height:1.42;letter-spacing:.04em;border-left:6px solid var(--gold)}
+ .lead.town h1 .nb{display:inline-block}
+ .lead.town h1 .nb:last-of-type{background:none;color:var(--gold);animation:none}
+}

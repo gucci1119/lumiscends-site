@@ -19,7 +19,7 @@ def page(title, desc, body, path=""):
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <link rel="icon" href="assets/favicon.png">
-<link rel="stylesheet" href="style.css?v=11.5">
+<link rel="stylesheet" href="style.css?v=11.6">
 </head>
 <body>
 <header><div class="w">
