@@ -525,3 +525,11 @@ section{padding-top:96px;padding-bottom:96px}
 .pit b{color:var(--gold-t);margin-right:10px}
 @media (max-width:980px){.steps5{grid-template-columns:1fr 1fr}.steps5 li::after{display:none}.steps5 li:nth-child(5){grid-column:1/-1}}
 @media (max-width:700px){.steps5{grid-template-columns:1fr;gap:10px}.steps5 li{border-top-width:0;border-left:4px solid var(--ink)}.steps5 li:nth-child(5){border-left-color:var(--gold)}.pit b{display:block;margin:0 0 2px}}
+/* v11.3 PC のトップ：人と棚だけを右に置き、文字にかからないように */
+@media (min-width:701px){
+ .lead.town{background:#F5F0E7 url(assets/hero_ec_r.jpg?v=1) right bottom/auto 100% no-repeat}
+ .lead.town::before{background:linear-gradient(90deg,#F5F0E7 0%,#F5F0E7 44%,rgba(245,240,231,0) 52%)}
+}
+@media (min-width:701px) and (max-width:1180px){
+ .lead.town::before{background:linear-gradient(90deg,#F5F0E7 0%,#F5F0E7 52%,rgba(245,240,231,.85) 60%,rgba(245,240,231,0) 72%)}
+}
