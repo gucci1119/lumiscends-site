@@ -443,3 +443,35 @@ section:has(.ba){background:#fff}
   .facts dd{font-size:52px}
   #company .msg p:last-child{font-size:21px}
 }
+
+/* v7.1 gisium.ai を参考に（本人 12/19「ちょっとおしゃれだったから、これも食わせておきますね」）
+   取り入れた所：明朝をやめ細めのゴシックで大きく・英字は大きな欧文・丸いボタン・角の丸いカード・本文を少し大きく。色は v7.0 のまま */
+:root{--sans:"Helvetica Neue","Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif}
+.mincho,h1,h2,.tl-y,.facts dd,#company .msg p:last-child{font-family:var(--sans)}
+.lead h1{font-weight:500;letter-spacing:.02em;line-height:1.5;font-size:clamp(32px,3.9vw,52px)}
+.lead h1 em{font-weight:700}
+section h2{font-weight:500;letter-spacing:.02em;font-size:42px;line-height:1.45}
+.en{font-family:"Helvetica Neue",Arial,sans-serif;font-size:15px;font-weight:500;letter-spacing:.08em;text-transform:none}
+.en::after{width:28px}
+.facts dd{font-weight:300;letter-spacing:-.01em;font-size:80px}
+.facts dd small{font-weight:600}
+.tl-y{font-weight:300;letter-spacing:-.01em;font-size:44px}
+#company .msg p:last-child{font-weight:600;font-size:24px;line-height:1.7}
+body{font-size:16px}
+/* 丸いボタン */
+.btn{border-radius:999px;padding:16px 30px 16px 34px}
+nav a.navcta{border-radius:999px;background:var(--navy);color:#fff;border-color:var(--navy);padding:7px 20px}
+nav a.navcta:hover{background:var(--blue);border-color:var(--blue)}
+/* 角の丸いカード */
+#work .svc>div,#work .svc>div:nth-child(2n){border-radius:14px;border-top:0!important;padding:34px 32px 30px}
+#work .svc>div::before{content:"";display:block;width:36px;height:6px;border-radius:3px;background:var(--blue);margin-bottom:18px}
+#work .svc>div:nth-child(2)::before,#work .svc>div:nth-child(3)::before{background:var(--yel)}
+#price .tl li{border-radius:14px}
+.hero-fig{border-radius:14px}
+.ba{border-radius:14px;overflow:hidden;border-top:0}
+@media (max-width:700px){
+  .lead h1{font-size:30px}
+  section h2{font-size:28px}
+  .facts dd{font-size:56px}
+  .tl-y{font-size:34px}
+}
