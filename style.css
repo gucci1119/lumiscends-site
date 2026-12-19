@@ -490,3 +490,8 @@ section{padding-top:96px;padding-bottom:96px}
  .lead.town{background:#fff url(assets/hero_sp.jpg?v=2) center bottom/100% auto no-repeat}
  .mlines{display:none!important}
 }
+/* v10.9 スマホのトップ：下の絵はカラーの街並み（文字の下に置くので重ならない） */
+@media (max-width:700px){
+ .lead.town{background:#fff url(assets/hero_town_sp.jpg?v=1) center bottom/100% auto no-repeat}
+ .lead.town .hero{padding-bottom:calc(72vw + 8px)}
+}
