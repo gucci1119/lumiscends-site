@@ -259,3 +259,41 @@ footer{border-top:1px solid var(--line)}
 .tlink{border-bottom:2px solid #E8B03A}
 .ba-h span:last-child,.ba-r>div:last-child{background:#fdf6e6}
 .contact{background:linear-gradient(180deg,#fff 0%,#fbf3df 100%)}
+
+/* v6.5 もっと色でメリハリ（本人 12/19）：白・クリーム・紺の帯を交互に。金は要所だけ */
+:root{--gold:#E8B03A;--gold2:#c8921c;--cream:#fbf6ea}
+/* 実績の数字＝紺の帯 */
+.facts{background:var(--navy);border:0}
+.facts dt{color:#fff}
+.facts dd{color:#fff}
+.facts dd small{color:var(--gold)}
+.facts p{color:#a9b5c7}
+.facts dl>div+div{border-left-color:#2b4064}
+/* 節の地を交互に */
+#work,#works,#faq{background:var(--cream)}
+#work .svc,#work .svc>div,#works .wk li,#faq .faq dd{border-color:#eadfc4}
+/* 事例の表：「仕組みにした後」を紺に */
+.ba{border-top:2px solid var(--navy)}
+.ba-h span:last-child{background:var(--navy);color:#fff}
+.ba-r>div:last-child{background:#fdf6e6}
+.ba-r>div:last-child::before{color:var(--gold2)}
+/* お手伝いできること：見出しの頭に金の短い線 */
+.svc h3::before{content:"";display:block;width:28px;height:3px;background:var(--gold);margin-bottom:14px}
+/* 料金：お試しを強く */
+.tl li:nth-child(2) .tl-y{color:var(--gold2)}
+.tl li:nth-child(2) h3{color:var(--navy)}
+/* これまでの領域：お客様の名前の側を紺の太字のまま、行頭に金の点 */
+.wk span{position:relative;padding-left:16px}
+.wk span::before{content:"";position:absolute;left:0;top:.75em;width:7px;height:7px;border-radius:50%;background:var(--gold)}
+/* 代表より：最後の一文を金の線で囲む */
+.msg p:last-child{border-left:3px solid var(--gold);padding-left:20px}
+/* 問い合わせ＝紺の帯・金のボタン */
+.contact{background:var(--navy)}
+.contact h2,.contact .en{color:#fff!important}
+.contact .en::before,.contact .en::after{background:var(--gold)!important}
+.contact p,.contact .note,.contact .note a,.contact .mailtxt{color:#c9d1dd!important}
+.contact .btn{background:var(--gold);color:var(--navy)}
+.contact .btn:hover{background:#f0c25e}
+footer{background:#0e1b30;color:#8fa0b8;border:0}
+footer a{color:#c9d1dd}
+.contact .btn::after{color:var(--navy)}
