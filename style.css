@@ -388,3 +388,58 @@ header{border-top:4px solid var(--gold)}
 .contact p,.contact .note,.contact .note a,.contact .mailtxt{color:#d3def5!important}
 .contact .btn:hover{background:#ffc933}
 footer{background:#071c45;color:#9fb1d6}
+
+/* v7.0 もっとメリハリ（本人 12/19）：薄い地をやめ、白と濃い色の面を交互に。見出しと数字を大きく太く */
+:root{--yel:#ffcc1a}
+section h2{font-size:40px;font-weight:600;letter-spacing:.05em}
+.en{font-size:13px;font-weight:700}
+.lead h1{font-weight:600;color:var(--navy)}
+.lead h1 em{background:linear-gradient(transparent 58%,var(--yel) 58%)}
+/* 実績の数字＝鮮やかな青の帯・数字を大きく */
+.facts{background:var(--blue)}
+.facts dl>div{padding:52px 36px 50px}
+.facts dl>div+div{border-left-color:rgba(255,255,255,.28)}
+.facts dd{font-size:72px;font-weight:600}
+.facts dd small{color:var(--yel);font-size:24px}
+.facts dt{font-size:14px}
+.facts p{color:#dce6ff}
+/* 事例＝白 */
+section:has(.ba){background:#fff}
+.ba-h span:first-child{background:#f1f3f7}
+.ba-r>div:first-child{background:#f7f8fb}
+.ba-r>div:last-child{background:#fff4c2}
+.ba-r>div:last-child::before{background:#fff}
+/* お手伝い＝紺の面に白いカード */
+#work{background:var(--navy)}
+#work h2,#work .en{color:#fff}
+#work .svc>div:nth-child(2),#work .svc>div:nth-child(3){border-top-color:var(--yel)!important}
+#work .svc>div:nth-child(1),#work .svc>div:nth-child(4){border-top-color:var(--blue)!important}
+#work .svc>div{border-top-width:6px!important}
+#work .scope-line{border-top-color:rgba(255,255,255,.25);color:#c9d6ef}
+#work .scope-line b{color:#fff}
+/* 料金＝白。お試しは青のカードで大きく */
+#price{background:#fff}
+#price .tl li{border:2px solid var(--navy)}
+#price .tl li:nth-child(2){background:var(--blue);border-color:var(--blue);transform:translateY(-14px);box-shadow:0 24px 40px -24px rgba(31,95,224,.7)}
+#price .tl li:nth-child(2) .tl-y,#price .tl li:nth-child(2) .tl-n{color:var(--yel)}
+#price .tl li:nth-child(2)>p:last-child{color:#eaf0ff}
+#price .tl li:nth-child(2)::before{background:var(--yel);border-color:var(--yel)}
+#price .tl::before{background:var(--navy)}
+.tl-y{font-size:40px}
+/* 領域＝山吹の面 */
+#works{background:var(--yel)}
+#works h2,#works .en,#works .wk span{color:var(--navy)}
+#works .en::after{background:var(--navy)!important}
+#works .side{color:#5a4a12}
+#works .wk li{border-color:rgba(11,42,99,.18);color:#1a2233}
+.wk span::before{background:var(--navy)}
+/* 代表より＝青の帯（そのまま）。最後の一文を大きく */
+#company .msg p:last-child{font-size:26px;color:var(--yel)}
+/* よくある質問・会社概要＝白 */
+#faq,section:has(.co){background:#fff}
+#faq .faq dd,section:has(.co) .co dt,section:has(.co) .co dd{border-color:var(--line)}
+@media (max-width:700px){
+  section h2{font-size:27px}
+  .facts dd{font-size:52px}
+  #company .msg p:last-child{font-size:21px}
+}
