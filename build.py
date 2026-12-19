@@ -19,7 +19,7 @@ def page(title, desc, body, path=""):
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <link rel="icon" href="assets/favicon.png">
-<link rel="stylesheet" href="style.css?v=11.1">
+<link rel="stylesheet" href="style.css?v=11.2">
 </head>
 <body>
 <header><div class="w">
@@ -69,7 +69,7 @@ INDEX = page("ルミセンズ合同会社", "無理はさせない。取りこ�
   <ol class="why">
     <li><div class="ill"><img src="assets/approach1.jpg?v=4" width="720" height="720" loading="lazy" alt="EC の事務所のホワイトボードに、注文・在庫・出品・問い合わせ・梱包の作業を付箋で貼り、スタッフとコンサルタントが流れを書き出す絵"></div><b>01</b><h3>細かな手間まで、拾い上げる</h3><p>いきなりツールを選びません。誰が・いつ・何を・なぜしているかを一つずつ書き出し、小さな手間や言いにくい困りごとまで拾ってから手を付けます。</p></li>
     <li><div class="ill"><img src="assets/approach2.jpg?v=3" width="720" height="720" loading="lazy" alt="EC の梱包センターで、いつもの道具で箱詰めするスタッフの横で、コンサルタントが「ここだけ変えましょう」と送り状のプリンターを指す絵"></div><b>02</b><h3>無理な変え方は、させない</h3><p>いまの人数・道具・予算で続けられる形を、現場の方と話しながら決めます。急に全部を変えず、納得できた所から一つずつ進めます。</p></li>
-    <li><div class="ill"><img src="assets/approach3.jpg" width="720" height="720" loading="lazy" alt="休憩室で、従業員の打ち明け話にうなずきながらメモを取る絵"></div><b>03</b><h3>言いにくい事情まで、汲み取る</h3><p>マニュアル通りに進むのは、仕組みの整った大企業だけです。業界の慣習、取引先との関係、社内のしがらみ。表に出にくい事情も前提にして、明日からも回る形を選びます。</p></li>
+    <li><div class="ill"><img src="assets/approach3.jpg?v=2" width="720" height="720" loading="lazy" alt="EC の事務所の片隅の打合せテーブルで、スタッフの打ち明け話にコンサルタントがうなずきながらメモを取る絵"></div><b>03</b><h3>言いにくい事情まで、汲み取る</h3><p>マニュアル通りに進むのは、仕組みの整った大企業だけです。業界の慣習、取引先との関係、社内のしがらみ。表に出にくい事情も前提にして、明日からも回る形を選びます。</p></li>
   </ol>
 </div></div></section>
 
