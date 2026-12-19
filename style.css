@@ -553,3 +553,12 @@ nav a.navcta:hover{background:var(--blue);border-color:var(--blue)}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
+
+/* v7.3 見出しが「を、」だけ次の行に落ちるのを防ぐ（本人 12/19「なんで…だけ下に改行すんねん、気に入らん」）
+   ①最初の見出しはまとまり（.nb）の中で折らない ②字の大きさを欄の幅から決める（10字＋句読点が必ず入る）
+   ③ほかの見出しも語の切れ目で折る（auto-phrase）・行の長さをそろえる */
+.lead h1 .nb{white-space:nowrap}
+.lead h1{font-size:clamp(28px,3.15vw,46px)}
+h1,h2,h3,.tl-y,#company .msg p:last-child{word-break:auto-phrase;text-wrap:balance}
+@media (max-width:900px){.lead h1{font-size:min(44px,7.2vw)}}
+@media (max-width:700px){.lead h1{font-size:min(30px,7.6vw)}}
