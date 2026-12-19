@@ -395,3 +395,15 @@ section{padding-top:96px;padding-bottom:96px}
 }
 @media (max-width:700px){.deco i{width:22px!important;height:22px!important}}
 @media (max-width:700px){.deco{display:none!important}}
+/* v9.8 スマホ：見出しの後ろに街並みの絵を敷く（薄い膜で文字を読みやすく） */
+@media (max-width:700px){
+ .lead.town{background-size:auto 430px;background-position:68% 0;animation:none}
+ .lead.town::before{background:linear-gradient(180deg,rgba(247,244,238,.5) 0%,rgba(247,244,238,.62) 210px,rgba(247,244,238,.92) 330px,#F7F4EE 430px)}
+ .lead.town .hero{padding-top:44px;padding-bottom:56px}
+ .lead.town h1{text-shadow:0 0 14px #F7F4EE,0 0 4px #F7F4EE}
+ .lead.town .eyebrow{text-shadow:0 0 8px #F7F4EE}
+}
+@media (max-width:700px){
+ .lead.town{background-size:auto 360px;background-position:72% 0}
+ .lead.town::before{background:linear-gradient(180deg,rgba(247,244,238,.38) 0%,rgba(247,244,238,.5) 200px,rgba(247,244,238,.9) 262px,#F7F4EE 300px)}
+}
