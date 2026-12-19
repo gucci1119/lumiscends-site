@@ -292,3 +292,43 @@ p,td,th,li,dt,dd{word-break:auto-phrase;text-wrap:pretty}
 .phil-t{margin:0;max-width:40em;color:var(--ink-100);font-size:16px;line-height:2}
 .msg-end{font-weight:700;color:var(--ink)}
 .lead h1{font-size:clamp(32px,4.6vw,54px);line-height:1.35}
+/* v9.1 番号を外し、文字の大きさをそろえる */
+.sh{margin-bottom:12px}
+.sh .en{font-size:12px;letter-spacing:.18em;color:var(--ink);border-bottom:3px solid var(--gold);padding-bottom:3px;line-height:1.6}
+.phil .sh .en,.contact .sh .en{color:#fff}
+.lead h1{font-size:clamp(30px,4.2vw,50px);line-height:1.4}
+h2{font-size:clamp(24px,2.5vw,32px);line-height:1.5}
+.phil-q{font-size:clamp(26px,3.4vw,40px);line-height:1.5;margin:14px 0 22px}
+.why h3,.svc h3,.plan h3{font-size:19px}
+.why p,.svc p,.plan li>p:last-child,.own li,.wk li,.tb{font-size:15px;line-height:1.9}
+.side,.note,.scope-line{font-size:13.5px}
+.sub,.lede,.phil-t{font-size:16px;line-height:2}
+.msg p:last-child{font-size:17px}
+section{padding-top:96px;padding-bottom:96px}
+@media (max-width:700px){
+ .lead h1{font-size:min(30px,7.6vw)}
+ .phil-q{font-size:min(26px,6.6vw)}
+ h2{font-size:22px}
+ section{padding-top:64px;padding-bottom:64px}
+}
+/* v9.2 ホームの背景を街並みの絵に（明るく親しみやすく） */
+.lead.town{background:#F7F4EE url(assets/hero_town.jpg) right bottom/auto 100% no-repeat;border-bottom:0}
+.lead.town::before{background:linear-gradient(90deg,#F7F4EE 0%,#F7F4EE 34%,rgba(247,244,238,.75) 46%,rgba(247,244,238,0) 60%)}
+.lead.town .hero{min-height:620px}
+.lead.town .hero-t{max-width:540px}
+.lead.town h1{color:var(--ink)}
+.lead.town h1 .nb:last-child{background:linear-gradient(transparent 74%,rgba(232,176,58,.45) 74%)}
+.lead.town .eyebrow{color:var(--ink)}
+.lead.town .lede{color:var(--txt)}
+.lead.town .btn{background:var(--ink);color:#fff}
+@media (max-width:900px){.lead.town::before{background:linear-gradient(90deg,#F7F4EE 0%,rgba(247,244,238,.9) 55%,rgba(247,244,238,.3) 100%)}}
+@media (max-width:700px){
+ .lead.town{background-size:auto 250px;background-position:62% bottom}
+ .lead.town::before{background:linear-gradient(180deg,#F7F4EE 0%,#F7F4EE 62%,rgba(247,244,238,0) 74%)}
+ .lead.town .hero{min-height:0;padding-bottom:250px}
+}
+.lead.town{background-size:min(74%,1100px) auto;background-position:right bottom}
+.lead.town::before{background:linear-gradient(90deg,#F7F4EE 0%,#F7F4EE 40%,rgba(247,244,238,0) 52%)}
+@media (max-width:700px){.lead.town{background-size:auto 250px;background-position:62% bottom}.lead.town::before{background:linear-gradient(180deg,#F7F4EE 0%,#F7F4EE 62%,rgba(247,244,238,0) 74%)}}
+.lead.town .lede{max-width:30em}
+@media (min-width:701px) and (max-width:1100px){.lead.town{background-size:80% auto}.lead.town::before{background:linear-gradient(90deg,#F7F4EE 0%,#F7F4EE 46%,rgba(247,244,238,.6) 60%,rgba(247,244,238,0) 72%)}}
