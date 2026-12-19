@@ -426,3 +426,13 @@ section{padding-top:96px;padding-bottom:96px}
  .lead.town .tlink{color:#142642;border-bottom-color:#fff}
  .lead.town .cta-note{color:#3A2A1C}
 }
+/* v10.2 スマホのトップ：白地に、薄いオレンジの線を3本だけ斜めに（文字を読みやすく） */
+@media (max-width:700px){
+ .lead.town{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 375 760' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%23EF9440' stroke-linecap='round'%3E%3Cpath d='M-20 150 L395 38' stroke-width='1.6' opacity='.45'/%3E%3Cpath d='M-20 470 L395 250' stroke-width='1.1' opacity='.35'/%3E%3Cpath d='M40 790 L395 600' stroke-width='2' opacity='.4'/%3E%3C/g%3E%3C/svg%3E") center/100% 100% no-repeat}
+ .lead.town .eyebrow::before{background:var(--gold)}
+ .lead.town h1 .nb:last-child{background-image:linear-gradient(transparent 74%,rgba(232,176,58,.5) 74%)}
+ .lead.town .lede{color:var(--txt)}
+ .lead.town .btn{box-shadow:inset 0 -3px 0 var(--gold)}
+ .lead.town .tlink{border-bottom-color:var(--gold)}
+ .lead.town .cta-note{color:var(--mut,#6b6b6b)}
+}
