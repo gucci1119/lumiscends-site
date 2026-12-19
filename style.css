@@ -559,3 +559,37 @@ section{padding-top:96px;padding-bottom:96px}
  .lead.town h1 .nb{display:inline-block}
  .lead.town h1 .nb:last-of-type{background:none;color:var(--gold);animation:none}
 }
+/* v11.7 ふわふわ動く付箋の飾りは全部消す（本人 12/19） */
+.deco{display:none!important}
+/* v11.7 スマホのキャッチ：紺の帯をやめ、左に金の細い線・大きな紺の文字・最後の行に金の下線 */
+@media (max-width:700px){
+ .lead.town h1{background:none;color:var(--ink);margin:0 0 26px;padding:2px 0 2px 16px;border-left:4px solid var(--gold);font-size:min(31px,8.3vw);line-height:1.5;letter-spacing:.02em;white-space:nowrap;text-shadow:none}
+ .lead.town h1 br{display:none}
+ .lead.town h1 .nb{display:block}
+ .lead.town h1 .nb:last-of-type{display:inline-block;color:var(--ink);background:linear-gradient(transparent 80%,var(--gold) 80%);animation:none}
+}
+/* v11.8 スマホのトップ＝雑誌の表紙の形：上に梱包の場面の絵を大きく、下は紺。キャッチは白の明朝で大きく */
+@media (max-width:700px){
+ .lead.town{background:
+   linear-gradient(180deg,rgba(20,38,66,0) 0,rgba(20,38,66,0) 40vw,rgba(20,38,66,.78) 70vw,#142642 88vw),
+   url(assets/hero_ec_r.jpg?v=1) center top/100% auto no-repeat,#142642;border-bottom:0}
+ .lead.town::before{display:none}
+ .lead.town .hero{padding-top:62vw;padding-bottom:56px}
+ .lead.town .eyebrow{color:var(--gold);background:none;padding:0 0 0 22px;font-size:12.5px;margin-bottom:12px;text-shadow:none}
+ .lead.town .eyebrow::before{display:block;background:var(--gold)}
+ .lead.town h1{font-family:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",YuMincho,serif;font-weight:800;color:#fff;background:none;border:0;padding:0;margin:0 0 22px;font-size:min(34px,9.1vw);line-height:1.45;letter-spacing:.06em;white-space:nowrap;text-shadow:0 2px 18px rgba(10,20,40,.35)}
+ .lead.town h1 br{display:none}
+ .lead.town h1 .nb{display:block}
+ .lead.town h1 .nb:last-of-type{display:block;color:var(--gold);background:none;animation:none}
+ .lead.town .lede{color:rgba(255,255,255,.86);text-shadow:none}
+ .lead.town .cta-note{color:rgba(255,255,255,.62)}
+ .lead.town .btn{background:var(--gold);color:var(--ink);box-shadow:none}
+ .lead.town .tlink{color:#fff}
+ .lead.town .tags{display:none}
+}
+@media (max-width:700px){
+ .lead.town{background:
+   linear-gradient(180deg,rgba(20,38,66,0) 0,rgba(20,38,66,0) 36vw,rgba(20,38,66,.82) 60vw,#142642 72vw),
+   url(assets/hero_ec_r.jpg?v=1) center top/100% auto no-repeat,#142642}
+ .lead.town .hero{padding-top:66vw;padding-bottom:48px;min-height:0}
+}
