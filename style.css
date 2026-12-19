@@ -407,3 +407,22 @@ section{padding-top:96px;padding-bottom:96px}
  .lead.town{background-size:auto 360px;background-position:72% 0}
  .lead.town::before{background:linear-gradient(180deg,rgba(247,244,238,.38) 0%,rgba(247,244,238,.5) 200px,rgba(247,244,238,.9) 262px,#F7F4EE 300px)}
 }
+/* v10.0 3本柱：ふわふわをやめ、オレンジの細い線で1枚ずつ囲んでつなぐ */
+.js .why-s .w.in .why li .ill img,.why .ill img{animation:none!important}
+.why li:hover{transform:none}
+.why-s .w{position:relative}
+.why-line{position:absolute;left:0;top:0;pointer-events:none;overflow:visible;z-index:2}
+.why-line path{fill:none;stroke:#E8912F;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+/* v10.0 スマホのトップ：文字と重ならないよう、オレンジの単色に。線は白に替えて見えるように */
+@media (max-width:700px){
+ .lead.town{background:#EF9440;animation:none}
+ .lead.town::before{background:none}
+ .lead.town .hero{padding-top:52px;padding-bottom:60px}
+ .lead.town h1,.lead.town .eyebrow{color:#142642;text-shadow:none}
+ .lead.town .eyebrow::before{background:#fff}
+ .lead.town h1 .nb:last-child{background-image:linear-gradient(transparent 70%,rgba(255,255,255,.75) 70%)}
+ .lead.town .lede{color:#2A2118}
+ .lead.town .btn{background:#142642;color:#fff;box-shadow:inset 0 -3px 0 #fff}
+ .lead.town .tlink{color:#142642;border-bottom-color:#fff}
+ .lead.town .cta-note{color:#3A2A1C}
+}

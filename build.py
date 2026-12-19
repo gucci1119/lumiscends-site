@@ -5,6 +5,8 @@ D = os.path.dirname(os.path.abspath(__file__))
 MAIL = "info@lumiscends.com"
 ADDR = "〒104-0061 東京都中央区銀座一丁目12番4号 N&amp;E BLD. 7階"
 
+FRAME = open(os.path.join(D, "assets", "frame.js"), encoding="utf-8").read()
+
 def page(title, desc, body, path=""):
     return f'''<!doctype html>
 <html lang="ja">
@@ -17,7 +19,7 @@ def page(title, desc, body, path=""):
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <link rel="icon" href="assets/favicon.png">
-<link rel="stylesheet" href="style.css?v=9.9">
+<link rel="stylesheet" href="style.css?v=10.1">
 </head>
 <body>
 <header><div class="w">
@@ -36,6 +38,8 @@ var io=new IntersectionObserver(function(es){{es.forEach(function(e){{if(e.isInt
 els.forEach(function(el){{el.classList.add('rv');io.observe(el);}});
 var cs=document.querySelectorAll('.cnt');var io2=new IntersectionObserver(function(es){{es.forEach(function(e){{if(!e.isIntersecting)return;io2.unobserve(e.target);var el=e.target,to=+el.dataset.to,t0=null;function st(t){{if(!t0)t0=t;var k=Math.min(1,(t-t0)/1200);el.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(st);}}el.textContent='0';requestAnimationFrame(st);}});}},{{threshold:.6}});cs.forEach(function(c){{io2.observe(c);}});}})();
 </script>
+<script>
+{FRAME}</script>
 </body>
 </html>
 '''
