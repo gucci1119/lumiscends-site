@@ -17,7 +17,7 @@ def page(title, desc, body, path=""):
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <link rel="icon" href="assets/favicon.png">
-<link rel="stylesheet" href="style.css?v=8.7">
+<link rel="stylesheet" href="style.css?v=8.8">
 </head>
 <body>
 <header><div class="w">
@@ -57,7 +57,6 @@ INDEX = page("ルミセンズ合同会社", "毎日くり返す仕事を、人�
   <dl>
     <div><dt>運営の開始</dt><dd><span>2020</span><small>年から</small></dd></div>
     <div><dt>販売している国</dt><dd><span class="cnt" data-to="7">7</span><small>か国</small></dd></div>
-    <div><dt>常時の出品</dt><dd><small>約</small><span class="cnt" data-to="500">500</span><small>品目</small></dd></div>
   </dl>
 </div></div>
 
