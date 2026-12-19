@@ -593,3 +593,5 @@ section{padding-top:96px;padding-bottom:96px}
    url(assets/hero_ec_r.jpg?v=2) center top/100% auto no-repeat,#142642}
  .lead.town .hero{padding-top:66vw;padding-bottom:48px;min-height:0}
 }
+/* v12.0 スマホ：1枚目の枠線を早く出す（引く時間を短く） */
+@media (max-width:700px){.why-line .base{transition-duration:.9s}}

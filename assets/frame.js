@@ -101,10 +101,11 @@
   } else {
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
-        if (e.isIntersecting) { io.disconnect(); setTimeout(start, 400); }
+        if (e.isIntersecting) { io.disconnect(); start(); }
       });
-    }, { threshold: 0.35 });
-    io.observe(ol);
+    }, { threshold: 0.15 });
+    // 1枚目の絵が少し見えたらすぐ線を引き始める（スマホは3枚が縦に長く、全体の35%を待つと遅かった）
+    io.observe(ol.querySelector('.ill') || ol);
   }
   var rt;
   window.addEventListener('resize', function () {
