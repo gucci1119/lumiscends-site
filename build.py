@@ -19,7 +19,7 @@ def page(title, desc, body, path=""):
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <link rel="icon" href="assets/favicon.png">
-<link rel="stylesheet" href="style.css?v=10.9">
+<link rel="stylesheet" href="style.css?v=11.0">
 </head>
 <body>
 <header><div class="w">
@@ -92,6 +92,15 @@ INDEX = page("ルミセンズ合同会社", "無理はさせない。取りこ�
     <li><b>AI の下書き</b>お客様への返信を AI が下書きし、人が確かめて送る</li>
     <li><b>手順書と外注</b>発送や問い合わせ対応を手順書にして、外注に任せる</li>
   </ul>
+  <div class="sys">
+    <p class="sys-h">実際に使っている仕組みの画面（イメージ）</p>
+    <figure class="sys-main"><img src="assets/sys/portal.jpg" width="1600" height="1013" loading="lazy" alt="販売管理ポータルの画面のイメージ。今月の売上・粗利・注文・発送待ちの数字、販路ごとの売上と粗利のグラフ、今日やることの一覧が1つの画面に並ぶ"><figcaption><b>販売管理ポータル</b>モールごとの注文・在庫・入金を1つの画面に集め、今日やることを期日の近い順に並べます。</figcaption></figure>
+    <div class="sys-two">
+      <figure><img src="assets/sys/shopee.jpg" width="1600" height="1013" loading="lazy" alt="モールのチャットの横に返信の手助けの窓を出した画面のイメージ。AI が英語の返事の下書きと日本語訳を出し、ボタンで入力欄に入れる"><figcaption><b>Shopee のチャットの返信の手助け</b>AI が英語の下書きと日本語訳を出します。入力欄に入れるまでで、送るのは人です。</figcaption></figure>
+      <figure><img src="assets/sys/wa.jpg" width="1600" height="1013" loading="lazy" alt="メッセージアプリの横に返信の手助けの窓を出した画面のイメージ。見積もりの下書きと、よく使う定型文の一覧が並ぶ"><figcaption><b>WhatsApp の返信の手助け</b>見積もりの下書きと、よく使う定型文を並べます。リピーターへの返事が早くなります。</figcaption></figure>
+    </div>
+    <p class="note">画面はイメージです。名前と数字は架空のものです。</p>
+  </div>
 </div></section>
 
 <section id="work"><div class="w">
@@ -119,6 +128,20 @@ INDEX = page("ルミセンズ合同会社", "無理はさせない。取りこ�
       <tr><th>担当の休み</th><td data-l="いま">やり方がその人の頭の中にしかない</td><td data-l="後">手順書があり、ほかの人や外注先でも同じように回る</td></tr>
     </tbody>
   </table>
+</div></section>
+
+<section id="method"><div class="w">
+  <div class="sh"><span class="en">Method</span></div>
+  <h2>コンサルティングの現場で使ってきた<br class="pc">5つの手順で、原因から片づけます</h2>
+  <p class="sub"><span class="nb">代表がコンサルティングの仕事でくり返し使ってきた、問題解決の進め方です。</span><span class="nb">小さな会社でもそのまま使えるように、かみ砕いて進めます。</span></p>
+  <ol class="steps5">
+    <li style="--i:1"><span class="n">01</span><p class="q">What</p><h3>何に困っているか</h3><p>「忙しい」で止めず、いまの状態とありたい姿の差を、時間や件数で言葉にします。</p><p class="ex">例：問い合わせの返信に、毎日2時間かかっている</p></li>
+    <li style="--i:2"><span class="n">02</span><p class="q">Where</p><h3>どこで起きているか</h3><p>注文・在庫・出品・問い合わせ・発送と仕事を分けて数え、効き目の大きい1〜2か所に絞ります。</p><p class="ex">例：時間の半分は、同じ質問への返事だった</p></li>
+    <li style="--i:3"><span class="n">03</span><p class="q">Why</p><h3>なぜ起きているか</h3><p>「なぜ」を3回くり返します。人の頑張りのせいにせず、手順・道具・情報の受け渡しに原因を探します。</p><p class="ex">例：答えの決まった質問を、毎回いちから書いていた</p></li>
+    <li style="--i:4"><span class="n">04</span><p class="q">How</p><h3>どう直すか</h3><p>打ち手をいくつか出し、効き目・手間・費用で比べて、いまの人数で続くものを選びます。</p><p class="ex">例：よくある質問は、AI の下書きと定型文で返す</p></li>
+    <li style="--i:5"><span class="n">05</span><p class="q">Do・Check</p><h3>動かして確かめる</h3><p>誰が・何を・いつまでにを決めて動かし、数字で効果を確かめます。うまくいった形は手順書に残します。</p><p class="ex">例：返信の時間が、1日2時間から30分に</p></li>
+  </ol>
+  <p class="pit"><b>よくある失敗</b>原因を確かめる前に「ツールを入れる」から始めると、お金をかけても同じ困りごとが戻ってきます。私たちは必ず 01 から進めます。</p>
 </div></section>
 
 <section id="tech"><div class="w">

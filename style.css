@@ -495,3 +495,33 @@ section{padding-top:96px;padding-bottom:96px}
  .lead.town{background:#fff url(assets/hero_town_sp.jpg?v=1) center bottom/100% auto no-repeat}
  .lead.town .hero{padding-bottom:calc(72vw + 8px)}
 }
+/* v11.0 絵を EC の事務所・梱包センターに／仕組みの画面／5つの手順 */
+.lead.town{background:#F5F0E7 url(assets/hero_ec.jpg?v=1) right bottom/auto 100% no-repeat}
+.lead.town::before{background:linear-gradient(90deg,#F5F0E7 0%,#F5F0E7 36%,rgba(245,240,231,.7) 46%,rgba(245,240,231,0) 58%)}
+@media (max-width:700px){
+ .lead.town{background:#fff url(assets/hero_ec_sp.jpg?v=1) center bottom/100% auto no-repeat}
+ .lead.town::before{display:none}
+ .lead.town .hero{padding-bottom:calc(53vw + 12px)}
+}
+.sys{margin-top:44px}
+.sys-h{font-weight:700;color:var(--ink);font-size:17px;margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.sys-h::before{content:"";width:22px;height:3px;background:var(--gold);border-radius:2px}
+.sys figure{margin:0}
+.sys img{width:100%;height:auto;display:block;border-radius:12px;box-shadow:0 8px 24px rgba(20,38,66,.10)}
+.sys figcaption{font-size:14px;color:var(--sub);line-height:1.75;margin-top:10px}
+.sys figcaption b{display:block;color:var(--ink);font-size:15px}
+.sys-two{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:28px}
+@media (max-width:700px){.sys-two{grid-template-columns:1fr;gap:22px}.sys figcaption{font-size:13.5px}}
+.steps5{list-style:none;padding:0;margin:34px 0 0;display:grid;grid-template-columns:repeat(5,1fr);gap:12px;counter-reset:s}
+.steps5 li{position:relative;background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 16px 16px;border-top:4px solid var(--ink)}
+.steps5 li:nth-child(5){border-top-color:var(--gold)}
+.steps5 li:not(:last-child)::after{content:"";position:absolute;right:-10px;top:30px;width:0;height:0;border-left:8px solid var(--ink-300);border-top:7px solid transparent;border-bottom:7px solid transparent;z-index:1}
+.steps5 .n{font-family:var(--num);font-weight:700;color:var(--gold-t);font-size:15px}
+.steps5 .q{font-family:var(--num);font-size:11.5px;color:var(--ink-300);letter-spacing:.06em;margin:2px 0 6px}
+.steps5 h3{font-size:16.5px;color:var(--ink);margin:0 0 8px;line-height:1.45}
+.steps5 p{font-size:13.5px;line-height:1.75;color:var(--txt);margin:0}
+.steps5 p.ex{margin-top:10px;padding-top:9px;border-top:1px dashed var(--line);color:var(--sub);font-size:12.5px}
+.pit{margin-top:22px;background:var(--gold-50);border-radius:10px;padding:14px 18px;font-size:14px;line-height:1.8;color:var(--txt)}
+.pit b{color:var(--gold-t);margin-right:10px}
+@media (max-width:980px){.steps5{grid-template-columns:1fr 1fr}.steps5 li::after{display:none}.steps5 li:nth-child(5){grid-column:1/-1}}
+@media (max-width:700px){.steps5{grid-template-columns:1fr;gap:10px}.steps5 li{border-top-width:0;border-left:4px solid var(--ink)}.steps5 li:nth-child(5){border-left-color:var(--gold)}.pit b{display:block;margin:0 0 2px}}
