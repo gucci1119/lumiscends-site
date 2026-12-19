@@ -221,3 +221,39 @@ footer .w{display:flex;justify-content:space-between;height:64px;align-items:cen
 }
 /* 行の終わりに1〜2字だけ残らないように（語の切れ目で折る・最後の行を短くしない） */
 p,td,th,li,dt,dd{word-break:auto-phrase;text-wrap:pretty}
+/* v8.2 料金の3枚は段差をつけず上をそろえる（本人 12/19「なんやねん、この段差は？」） */
+.plan{align-items:stretch}
+.plan li{margin-top:0}
+/* v8.2 背景はデジタルの絵（白地・右に線と段）。左は白いので覆いを薄く */
+.lead{background:#f6f7fa url(assets/hero.jpg) right center/cover no-repeat}
+.lead::before{background:linear-gradient(90deg,rgba(255,255,255,.9) 0%,rgba(255,255,255,.6) 40%,rgba(255,255,255,0) 60%)}
+@media (max-width:700px){.lead{background-position:80% center}.lead::before{background:rgba(255,255,255,.8)}}
+/* v8.3 問い合わせの欄（入れるだけでメールの文面ができる） */
+.cf{display:grid;grid-template-columns:1fr 1fr;gap:18px 24px;margin:32px 0 0;max-width:900px}
+.cf label{display:flex;flex-direction:column;gap:6px}
+.cf label span{font-size:13px;font-weight:700;color:#fff}
+.cf em,.cf i{font-style:normal;font-size:11px;margin-left:8px;padding:1px 7px;border-radius:3px}
+.cf em{background:var(--gold);color:var(--ink)}
+.cf i{border:1px solid var(--ink-300);color:var(--ink-100)}
+.cf input,.cf select,.cf textarea{font:inherit;font-size:15px;padding:12px 14px;border:1px solid transparent;border-radius:4px;background:#fff;color:var(--txt);width:100%}
+.cf input::placeholder,.cf textarea::placeholder{color:#9aa3b2}
+.cf input:focus,.cf select:focus,.cf textarea:focus{outline:3px solid var(--gold);outline-offset:0}
+.cf .full{grid-column:1/-1}
+.cf-act{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px}
+.cf button{font:inherit;cursor:pointer;border:0}
+.cf-copy{background:transparent;color:#fff;border:1px solid var(--ink-300)!important;padding:13px 20px;border-radius:4px;font-weight:600}
+.cf-msg{color:var(--gold);font-size:13px}
+.mailtxt-l{font-size:13px;margin-top:20px}
+.mailtxt-l a{color:#fff}
+@media (max-width:700px){.cf{grid-template-columns:1fr}}
+.cf select{-webkit-appearance:none;appearance:none;min-height:48px;background:#fff linear-gradient(45deg,transparent 50%,var(--ink) 50%) no-repeat calc(100% - 18px) 50%/6px 6px;padding-right:40px}
+/* 暗い背景の絵のとき（.lead.dark）：字を白に */
+.lead.dark{background-color:#0d1a2f;border-bottom:0}
+.lead.dark::before{background:linear-gradient(90deg,rgba(13,26,47,.85) 0%,rgba(13,26,47,.5) 45%,rgba(13,26,47,0) 65%)}
+.lead.dark h1{color:#fff}
+.lead.dark h1 .nb:last-child{background:linear-gradient(transparent 78%,rgba(232,176,58,.55) 78%)}
+.lead.dark .eyebrow{color:var(--gold)}
+.lead.dark .lede,.lead.dark .cta-note{color:var(--ink-100)}
+.lead.dark .btn{background:var(--gold);color:var(--ink);box-shadow:none}
+.lead.dark .tlink{color:#fff}
+@media (max-width:700px){.lead.dark::before{background:rgba(13,26,47,.72)}}

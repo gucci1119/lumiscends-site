@@ -9,7 +9,7 @@
 <meta property="og:title" content="個人情報の取り扱い｜ルミセンズ合同会社">
 <meta property="og:description" content="ルミセンズ合同会社の個人情報の取り扱いについて。">
 <link rel="icon" href="assets/favicon.png">
-<link rel="stylesheet" href="style.css?v=8.1">
+<link rel="stylesheet" href="style.css?v=8.4">
 </head>
 <body>
 <header><div class="w">
@@ -32,6 +32,9 @@
 </div></section></main>
 <footer><div class="w"><span>© 2026 ルミセンズ合同会社</span><a href="privacy.html">個人情報の取り扱い</a></div></footer>
 <script>
+var f=document.getElementById('cf');if(f){var mk=function(){var t='';[].forEach.call(f.elements,function(el){if(!el.name)return;t+='【'+el.name+'】'+(el.value||'')+'\n';});return t;};
+f.addEventListener('submit',function(e){e.preventDefault();if(!f.reportValidity())return;var c=(f.elements['会社名'].value||'');location.href='mailto:info@lumiscends.com?subject='+encodeURIComponent('無料相談のご依頼（'+c+'）')+'&body='+encodeURIComponent(mk());});
+f.querySelector('.cf-copy').addEventListener('click',function(){var m=f.querySelector('.cf-msg');navigator.clipboard.writeText('宛先：info@lumiscends.com\n件名：無料相談のご依頼\n\n'+mk()).then(function(){m.textContent='コピーしました';},function(){m.textContent='コピーできませんでした';});});}
 (function(){if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 var els=document.querySelectorAll('section .w, .facts .w');document.documentElement.classList.add('js');
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'});
