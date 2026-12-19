@@ -17,12 +17,12 @@ def page(title, desc, body, path=""):
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <link rel="icon" href="assets/favicon.png">
-<link rel="stylesheet" href="style.css?v=9.3">
+<link rel="stylesheet" href="style.css?v=9.4">
 </head>
 <body>
 <header><div class="w">
   <a class="logo" href="./"><img src="assets/mark.svg" alt=""><span>ルミセンズ合同会社</span></a>
-  <nav><a href="./#work"><span>お手伝いできること</span><small>Service</small></a><a href="./#price"><span>進め方と料金</span><small>Price</small></a><a href="./#ec"><span>自社の実践</span><small>Our EC</small></a><a href="./#works"><span>代表の経歴</span><small>Career</small></a><a href="./#faq"><span>よくある質問</span><small>FAQ</small></a><a class="navcta" href="./#contact">無料相談</a></nav>
+  <nav><a href="./#ec"><span>自社の実践</span><small>Our EC</small></a><a href="./#work"><span>お手伝いできること</span><small>Service</small></a><a href="./#price"><span>進め方と料金</span><small>Price</small></a><a href="./#works"><span>代表の経歴</span><small>Career</small></a><a href="./#faq"><span>よくある質問</span><small>FAQ</small></a><a class="navcta" href="./#contact">無料相談</a></nav>
 </div></header>
 {body}
 <footer><div class="w"><span>© 2026 ルミセンズ合同会社</span><a href="privacy.html">個人情報の取り扱い</a></div></footer>
@@ -40,13 +40,13 @@ var cs=document.querySelectorAll('.cnt');var io2=new IntersectionObserver(functi
 </html>
 '''
 
-INDEX = page("ルミセンズ合同会社", "無理はさせない。取りこぼさない。最後まで、一緒に。街の会社の業務改善と AI・IT 活用を、細かな手間まで拾いながら伴走するコンサルティング会社です。", f'''
+INDEX = page("ルミセンズ合同会社", "無理はさせない。取りこぼさない。最後まで、一緒に。EC モールで売る会社の業務改善と AI・IT 活用を、自らもモールで売る目線で伴走するコンサルティング会社です。街の小さな会社のご相談もお受けします。", f'''
 <main>
 <div class="lead town"><div class="w hero">
   <div class="hero-t">
-    <p class="eyebrow">街の会社の、業務改善と AI・IT 活用</p>
+    <p class="eyebrow">EC モール運営の、業務改善と AI・IT 活用</p>
     <h1><span class="nb">無理はさせない。</span><br><span class="nb">取りこぼさない。</span><br><span class="nb">最後まで、一緒に。</span></h1>
-    <p class="lede">大きな会社のやり方を、そのまま持ち込むことはしません。いまの人数、いまの道具、いまの事情のままで回る形を、細かな手間ひとつまで拾いながら、一緒に探します。AI と IT は、そのための道具です。</p>
+    <p class="lede">Amazon・楽天・Shopee などのモールで売る会社の、受注・在庫・出品・問い合わせの手間を、自らも毎日モールで売る目線で、いまの人数と道具のまま一緒に減らします。街の小さな会社のご相談もお受けします。</p>
     <p class="cta"><a class="btn" href="#contact">無料相談（30分）を申し込む</a><a class="tlink" href="#price">進め方と料金</a></p>
     <p class="cta-note">お試し 10万円〜／月額 5万円〜（税別）</p>
   </div>
@@ -54,8 +54,8 @@ INDEX = page("ルミセンズ合同会社", "無理はさせない。取りこ�
 
 <section class="phil"><div class="w">
   <div class="sh"><span class="en">Philosophy</span></div>
-  <p class="phil-q"><span class="nb">街の会社が元気なら、</span><br><span class="nb">この国は、まだまだいける。</span></p>
-  <p class="phil-t"><span class="nb">日本の会社のほとんどは、街の小さな会社です。</span><span class="nb">人が足りない、時間がない、詳しい人がいない。</span><span class="nb">その一つひとつを一緒にほどいていけば、</span><span class="nb">街の会社はもっと強くなる。</span><span class="nb">私たちは、その隣で汗をかく会社でいます。</span></p>
+  <p class="phil-q"><span class="nb">小さな店と会社が元気なら、</span><br><span class="nb">この国は、まだまだいける。</span></p>
+  <p class="phil-t"><span class="nb">日本の会社のほとんどは、モールで売る小さな店や、街の小さな会社です。</span><span class="nb">人が足りない、時間がない、詳しい人がいない。</span><span class="nb">その一つひとつを一緒にほどいていけば、</span><span class="nb">小さな店も会社も、もっと強くなる。</span><span class="nb">私たちは、その隣で汗をかく会社でいます。</span></p>
 </div></section>
 
 <section class="why-s"><div class="w">
@@ -69,70 +69,7 @@ INDEX = page("ルミセンズ合同会社", "無理はさせない。取りこ�
   </ol>
 </div></div></section>
 
-<section><div class="w">
-  <div class="sh"><span class="en">Case</span></div>
-  <h2>たとえば、こう変わります</h2>
-  <p class="sub"><span class="nb">よくあるご相談を、例として並べました。</span><span class="nb">どこから手を付けるかは、無料相談でいっしょに決めます。</span></p>
-  <table class="tb cmp">
-    <thead><tr><th>仕事</th><th>いま</th><th>仕組みにした後</th></tr></thead>
-    <tbody>
-      <tr><th>毎月の集計</th><td data-l="いま">いくつもの表から数字を集めて、手で足している</td><td data-l="後">表が自動でまとまり、月初には集計が出来上がっている</td></tr>
-      <tr><th>受注の転記</th><td data-l="いま">メールや注文の画面を見ながら、管理表へ書き写している</td><td data-l="後">注文が入ると管理表に行が増え、人は中身を確かめるだけ</td></tr>
-      <tr><th>お客様への返信</th><td data-l="いま">似た質問に、毎回いちから返事を書いている</td><td data-l="後">AI が返事の下書きを作り、人が確かめて送る</td></tr>
-      <tr><th>担当の休み</th><td data-l="いま">やり方がその人の頭の中にしかない</td><td data-l="後">手順書があり、ほかの人や外注先でも同じように回る</td></tr>
-    </tbody>
-  </table>
-</div></section>
-
-<section id="work" class="paper"><div class="w">
-  <div class="sh"><span class="en">Service</span></div>
-  <h2>お手伝いできること</h2>
-  <div class="svc">
-    <div><h3>業務の整理と手順書づくり</h3><p>受発注・顧客対応・集計など、毎日くり返す仕事の流れを書き出し、手順と担当を決め直します。外注に出せる形まで整えます。</p></div>
-    <div><h3>AI・自動化の導入</h3><p>生成 AI、スプレッドシート、GAS、各種 API を組み合わせて、転記や集計などの手作業を減らします。小さく試してから広げます。</p></div>
-    <div><h3>IT 顧問</h3><p>社内に IT の担当がいない会社の相談役です。ツールの選び方、業者の見積もりの読み方、AI の使い方や社内の決まりづくりを、月額で継続してご相談いただけます。</p></div>
-    <div><h3>プロジェクトの推進（PMO）</h3><p>新規事業やシステム導入のプロジェクトで、工程と課題の管理、会議の進行、関係者との調整を受け持ちます。</p></div>
-  </div>
-  <p class="scope-line"><b>お受けしないこと</b>大きなシステム開発の一括請負／常駐での作業</p>
-</div></section>
-
-<section id="tech"><div class="w">
-  <div class="sh"><span class="en">Tools</span></div>
-  <h2>新しいシステムは買わず、<br class="pc">いまの道具をつないで動かします</h2>
-  <table class="tb tools">
-    <thead><tr><th>種類</th><th>道具の例</th><th>使う場面</th></tr></thead>
-    <tbody>
-      <tr><th>表計算</th><td data-l="道具">Google スプレッドシート・Excel</td><td data-l="場面">台帳・集計・一覧</td></tr>
-      <tr><th>自動化</th><td data-l="道具">Google Apps Script（GAS）・各種 API</td><td data-l="場面">転記・集計・通知を自動で回す</td></tr>
-      <tr><th>生成 AI</th><td data-l="道具">ChatGPT・Claude など</td><td data-l="場面">返信の下書き・問い合わせの分類・要約</td></tr>
-      <tr><th>見える化</th><td data-l="道具">Power BI・スプレッドシートのグラフ</td><td data-l="場面">売上や作業の数字を毎朝見られる形に</td></tr>
-      <tr><th>共有</th><td data-l="道具">Google ドライブ・手順書</td><td data-l="場面">担当が替わっても回るように残す</td></tr>
-    </tbody>
-  </table>
-  <p class="note">道具は例です。いまお使いのものを優先し、合わないものは無理に入れません。</p>
-</div></section>
-
-<section id="price" class="paper"><div class="w">
-  <div class="sh"><span class="en">Price</span></div>
-  <h2>最初の1か月で効果を確かめてから、<br class="pc">続けるかを決められます</h2>
-  <figure class="stair" aria-label="1か月のお試しで進めること。書き出す、選ぶ、動かす、残すの4段">
-    <figcaption>1か月のお試しで進めること</figcaption>
-    <ol>
-      <li style="--i:1"><span class="n">01</span><b>書き出す</b><small>いまの仕事の流れ</small></li>
-      <li style="--i:2"><span class="n">02</span><b>選ぶ</b><small>減らせる所の一覧</small></li>
-      <li style="--i:3"><span class="n">03</span><b>動かす</b><small>仕組みを1つ</small></li>
-      <li style="--i:4"><span class="n">04</span><b>残す</b><small>手順書と続け方</small></li>
-    </ol>
-  </figure>
-  <ol class="plan">
-    <li style="--i:1"><p class="pl-n">STEP 1　はじめに</p><h3>無料相談</h3><p class="pl-y">0<small>円・30分</small></p><p>いまの仕事の流れと、困っていることをお聞きします。オンラインで行います。</p></li>
-    <li style="--i:2"><p class="pl-n">STEP 2　1か月</p><h3>お試し</h3><p class="pl-y">10<small>万円〜</small></p><p>聞き取り（2回）のあと、仕事の流れの図と減らせる所の一覧を作り、そのうち1つを実際に動く形にしてお渡しします。</p></li>
-    <li style="--i:3"><p class="pl-n">STEP 3　その後</p><h3>月額の伴走</h3><p class="pl-y">5<small>万円〜／月</small></p><p>動かした仕組みの見回り、小さな改善、手順書の更新を続けます。月に1回、何がどれだけ減ったかをご報告します。</p></li>
-  </ol>
-  <p class="note">金額は税別です。生成 AI などのツールの利用料は別にかかります。IT 顧問とプロジェクトの進行管理（PMO）は、内容に合わせてお見積りします。</p>
-</div></section>
-
-<section id="ec"><div class="w">
+<section class="paper" id="ec"><div class="w">
   <div class="sh"><span class="en">Our own EC</span></div>
   <h2>ご提案するのは、自分の事業で<br class="pc">毎日使っている仕組みです</h2>
   <p class="sub">代表は 2020年から、国内と海外のモールで物販と越境 EC を運営しています。</p>
@@ -153,7 +90,70 @@ INDEX = page("ルミセンズ合同会社", "無理はさせない。取りこ�
   </ul>
 </div></section>
 
-<section id="works" class="paper"><div class="w two">
+<section id="work"><div class="w">
+  <div class="sh"><span class="en">Service</span></div>
+  <h2>お手伝いできること</h2>
+  <div class="svc">
+    <div><h3>EC モール運営の仕組みづくり</h3><p>複数のモール・店舗の受注、在庫、出品、価格、問い合わせ、発送、入金と利益の集計。モールで毎日くり返す仕事を、表と自動化と AI でつなぎ、少ない人数で回る形にします。</p></div>
+    <div><h3>業務の整理と手順書づくり</h3><p>受発注・顧客対応・集計など、毎日くり返す仕事の流れを書き出し、手順と担当を決め直します。外注に出せる形まで整えます。</p></div>
+    <div><h3>AI・自動化の導入</h3><p>生成 AI、スプレッドシート、GAS、各種 API を組み合わせて、転記や集計などの手作業を減らします。小さく試してから広げます。</p></div>
+    <div><h3>IT 顧問・プロジェクトの推進</h3><p>IT の担当がいない会社の相談役として、ツール選びや業者の見積もりの読み方を月額でお手伝いします。システム導入や新規事業では、工程と課題の管理、関係者との調整も受け持ちます。</p></div>
+  </div>
+  <p class="scope-line"><b>お受けしないこと</b>大きなシステム開発の一括請負／常駐での作業</p>
+</div></section>
+
+<section class="paper"><div class="w">
+  <div class="sh"><span class="en">Case</span></div>
+  <h2>たとえば、こう変わります</h2>
+  <p class="sub"><span class="nb">よくあるご相談を、例として並べました。</span><span class="nb">どこから手を付けるかは、無料相談でいっしょに決めます。</span></p>
+  <table class="tb cmp">
+    <thead><tr><th>仕事</th><th>いま</th><th>仕組みにした後</th></tr></thead>
+    <tbody>
+      <tr><th>利益の集計</th><td data-l="いま">モールごとの売上と手数料と送料を集めて、手で足している</td><td data-l="後">注文ごとの利益が自動でまとまり、月初には集計が出来上がっている</td></tr>
+      <tr><th>受注の転記</th><td data-l="いま">モールごとの注文画面を見ながら、管理表へ書き写している</td><td data-l="後">注文が入ると管理表に行が増え、人は中身を確かめるだけ</td></tr>
+      <tr><th>お客様への返信</th><td data-l="いま">モールに届く似た質問に、毎回いちから返事を書いている</td><td data-l="後">AI が返事の下書きを作り、人が確かめて送る</td></tr>
+      <tr><th>担当の休み</th><td data-l="いま">やり方がその人の頭の中にしかない</td><td data-l="後">手順書があり、ほかの人や外注先でも同じように回る</td></tr>
+    </tbody>
+  </table>
+</div></section>
+
+<section id="tech"><div class="w">
+  <div class="sh"><span class="en">Tools</span></div>
+  <h2>新しいシステムは買わず、<br class="pc">いまの道具をつないで動かします</h2>
+  <table class="tb tools">
+    <thead><tr><th>種類</th><th>道具の例</th><th>使う場面</th></tr></thead>
+    <tbody>
+      <tr><th>表計算</th><td data-l="道具">Google スプレッドシート・Excel</td><td data-l="場面">台帳・集計・一覧</td></tr>
+      <tr><th>自動化</th><td data-l="道具">Google Apps Script（GAS）・各種 API</td><td data-l="場面">転記・集計・通知を自動で回す</td></tr>
+      <tr><th>生成 AI</th><td data-l="道具">ChatGPT・Claude など</td><td data-l="場面">返信の下書き・問い合わせの分類・要約</td></tr>
+      <tr><th>見える化</th><td data-l="道具">Power BI・スプレッドシートのグラフ</td><td data-l="場面">売上や作業の数字を毎朝見られる形に</td></tr>
+      <tr><th>共有</th><td data-l="道具">Google ドライブ・手順書</td><td data-l="場面">担当が替わっても回るように残す</td></tr>
+    </tbody>
+  </table>
+  <p class="note">道具は例です。いまお使いのものを優先し、合わないものは無理に入れません。</p>
+</div></section>
+
+<section class="paper" id="price"><div class="w">
+  <div class="sh"><span class="en">Price</span></div>
+  <h2>最初の1か月で効果を確かめてから、<br class="pc">続けるかを決められます</h2>
+  <figure class="stair" aria-label="1か月のお試しで進めること。書き出す、選ぶ、動かす、残すの4段">
+    <figcaption>1か月のお試しで進めること</figcaption>
+    <ol>
+      <li style="--i:1"><span class="n">01</span><b>書き出す</b><small>いまの仕事の流れ</small></li>
+      <li style="--i:2"><span class="n">02</span><b>選ぶ</b><small>減らせる所の一覧</small></li>
+      <li style="--i:3"><span class="n">03</span><b>動かす</b><small>仕組みを1つ</small></li>
+      <li style="--i:4"><span class="n">04</span><b>残す</b><small>手順書と続け方</small></li>
+    </ol>
+  </figure>
+  <ol class="plan">
+    <li style="--i:1"><p class="pl-n">STEP 1　はじめに</p><h3>無料相談</h3><p class="pl-y">0<small>円・30分</small></p><p>いまの仕事の流れと、困っていることをお聞きします。オンラインで行います。</p></li>
+    <li style="--i:2"><p class="pl-n">STEP 2　1か月</p><h3>お試し</h3><p class="pl-y">10<small>万円〜</small></p><p>聞き取り（2回）のあと、仕事の流れの図と減らせる所の一覧を作り、そのうち1つを実際に動く形にしてお渡しします。</p></li>
+    <li style="--i:3"><p class="pl-n">STEP 3　その後</p><h3>月額の伴走</h3><p class="pl-y">5<small>万円〜／月</small></p><p>動かした仕組みの見回り、小さな改善、手順書の更新を続けます。月に1回、何がどれだけ減ったかをご報告します。</p></li>
+  </ol>
+  <p class="note">金額は税別です。生成 AI などのツールの利用料は別にかかります。IT 顧問とプロジェクトの進行管理（PMO）は、内容に合わせてお見積りします。</p>
+</div></section>
+
+<section id="works"><div class="w two">
   <div><div class="sh"><span class="en">Career</span></div><h2>代表の経歴</h2><p class="side">会社員と、フリーランスの PMO・コンサルタントとして参加したプロジェクトです。お客様の名前は伏せています。</p></div>
   <ul class="wk">
     <li><span>大手 SIer（会社員）</span>官公庁・防衛関連の案件で、PMO と法人営業。入札の準備から納品・保守まで</li>
@@ -164,7 +164,7 @@ INDEX = page("ルミセンズ合同会社", "無理はさせない。取りこ�
   </ul>
 </div></section>
 
-<section id="company"><div class="w two">
+<section class="paper" id="company"><div class="w two">
   <div>
     <div class="sh"><span class="en">Message</span></div><h2>代表より</h2>
     <p class="name">川口 凌矢<small>代表社員</small></p>
@@ -177,9 +177,10 @@ INDEX = page("ルミセンズ合同会社", "無理はさせない。取りこ�
   </div>
 </div></section>
 
-<section id="faq" class="paper"><div class="w two">
+<section id="faq"><div class="w two">
   <div><div class="sh"><span class="en">FAQ</span></div><h2>よくある質問</h2></div>
   <dl class="faq">
+    <dt>EC モールを使っていない会社でも頼めますか。</dt><dd>はい。街の小さな会社の業務改善もお受けしています。受発注、集計、問い合わせなど、毎日くり返す仕事はモールの運営と同じ考え方で減らせます。</dd>
     <dt>小さい会社や個人事業でも頼めますか。</dt><dd>はい。1つの仕事から、小さく始められます。</dd>
     <dt>打合せはどのように行いますか。</dt><dd>オンラインが中心です。日時はご相談のうえ決めます。夕方以降や土曜日も承ります。</dd>
     <dt>社内の情報の扱いが心配です。</dt><dd>必要に応じて秘密保持契約を結びます。AI に入れてよい情報の決まりづくりからお手伝いします。</dd>
@@ -187,7 +188,7 @@ INDEX = page("ルミセンズ合同会社", "無理はさせない。取りこ�
   </dl>
 </div></section>
 
-<section><div class="w two">
+<section class="paper"><div class="w two">
   <div><div class="sh"><span class="en">Company</span></div><h2>会社概要</h2></div>
   <div>
   <dl class="co">
