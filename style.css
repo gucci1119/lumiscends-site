@@ -160,3 +160,87 @@ footer a{text-decoration:none}
   .wk li{grid-template-columns:1fr;gap:2px}
   nav{font-size:13px}
 }
+
+/* v6 おしゃれに（本人 12/19「ホームページもおしゃれにして」）
+   参考：Free Life&Co（大きく細い明朝・短い線付きラベル・矢印のボタン）／トリプルウィン（英字の小見出し）／CRELI（メニューの英字・ふわっと出る動き）
+   色は白地と紺だけのまま */
+body{font-size:15.5px}
+header .w{height:76px}
+nav{gap:26px}
+nav a:not(.navcta){display:flex;flex-direction:column;align-items:center;line-height:1.35}
+nav a small{font-family:"Helvetica Neue",Arial,sans-serif;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);margin-top:2px}
+nav a:not(.navcta) span{position:relative}
+nav a:not(.navcta) span::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1px;background:var(--navy);transform:scaleX(0);transition:transform .3s}
+nav a:not(.navcta):hover span::after{transform:scaleX(1)}
+
+.lead{padding:120px 0 112px;background:linear-gradient(180deg,#f3f5f8 0%,#fff 100%);border-bottom:0}
+.hero{grid-template-columns:1.08fr .92fr;gap:72px}
+.eyebrow{display:flex;align-items:center;gap:14px;margin:0 0 26px!important;font-size:13px;font-weight:600;letter-spacing:.18em;color:var(--navy)!important}
+.eyebrow::before{content:"";width:36px;height:1px;background:var(--navy)}
+.lead h1{font-size:46px;font-weight:500;line-height:1.62;letter-spacing:.05em;color:var(--ink);margin:0 0 30px}
+.lead h1 em{font-style:normal;color:var(--navy);font-weight:600}
+.hero-fig{border:0;border-radius:10px;padding:30px 28px 24px;box-shadow:0 30px 60px -34px rgba(20,38,66,.38),0 0 0 1px rgba(20,38,66,.06)}
+.cta{display:flex;align-items:center;gap:30px;flex-wrap:wrap}
+.btn{padding:17px 30px 17px 34px;border-radius:2px;transition:background .25s}
+.btn::after{content:"→";display:inline-block;margin-left:18px;transition:transform .25s}
+.btn:hover::after{transform:translateX(5px)}
+.tlink{font-size:14px;font-weight:600;color:var(--navy);text-decoration:none;border-bottom:1px solid var(--navy);padding-bottom:3px;letter-spacing:.06em}
+.tlink::after{content:"→";margin-left:10px}
+
+/* 実績の数字の帯 */
+.facts{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.facts dl{margin:0;display:grid;grid-template-columns:repeat(3,1fr)}
+.facts dl>div{padding:40px 36px 38px}
+.facts dl>div+div{border-left:1px solid var(--line)}
+.facts dl>div:first-child{padding-left:0}
+.facts dt{font-size:13px;font-weight:600;letter-spacing:.1em;color:var(--sub)}
+.facts dd{margin:6px 0 4px;font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;font-size:56px;font-weight:500;line-height:1.2;color:var(--navy);letter-spacing:.02em}
+.facts dd small{font-size:20px;margin:0 3px;font-weight:600}
+.facts p{margin:0;font-size:13px;color:var(--mute)}
+
+/* 節 */
+section{padding:112px 0}
+.en{display:flex;align-items:center;gap:14px;margin:0 0 12px;font-family:"Helvetica Neue",Arial,sans-serif;font-size:12px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--navy)}
+.en::after{content:"";width:36px;height:1px;background:var(--navy)}
+section h2{font-size:32px;font-weight:500;letter-spacing:.07em;line-height:1.55}
+.two{grid-template-columns:260px 1fr;gap:56px}
+.ba{border-top:1px solid var(--navy)}
+.svc h3,.tl h3{letter-spacing:.04em}
+.tl-y{font-size:36px;font-weight:500}
+.msg p:last-child{font-size:21px;font-weight:500}
+.contact{padding:120px 0;background:linear-gradient(180deg,#fff 0%,#f0f3f7 100%)}
+.contact .en{justify-content:center}
+.contact .en::before{content:"";width:36px;height:1px;background:var(--navy)}
+.contact h2{font-size:34px;margin-bottom:24px}
+.contact .btn{margin-top:6px}
+footer{border-top:1px solid var(--line)}
+
+/* ふわっと出る */
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .9s ease,transform .9s ease}
+.js .rv.in{opacity:1;transform:none}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;gap:44px}
+  .facts dl{grid-template-columns:1fr}
+  .facts dl>div,.facts dl>div:first-child{padding:26px 0}
+  .facts dl>div+div{border-left:0;border-top:1px solid var(--line)}
+  nav a small{display:none}
+}
+@media (max-width:700px){
+  .lead{padding:56px 0 64px}
+  .lead h1{font-size:29px;line-height:1.6}
+  .eyebrow{font-size:12px;letter-spacing:.12em}
+  .cta{gap:18px}
+  .facts dd{font-size:44px}
+  section{padding:72px 0}
+  section h2{font-size:24px}
+  .contact{padding:80px 0}
+  .contact h2{font-size:23px}
+  .tl-y{font-size:30px}
+}
+@media (max-width:700px){
+  header .w{height:auto}
+  nav a:not(.navcta){display:inline;line-height:1.6}
+  nav a:not(.navcta) span::after{display:none}
+}
+@media (max-width:700px){ nav{gap:4px 18px} header .w{gap:8px} }

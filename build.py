@@ -17,15 +17,21 @@ def page(title, desc, body, path=""):
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <link rel="icon" href="assets/favicon.png">
-<link rel="stylesheet" href="style.css?v=5.2">
+<link rel="stylesheet" href="style.css?v=6.2">
 </head>
 <body>
 <header><div class="w">
   <a class="logo" href="./"><img src="assets/mark.svg" alt=""><span>ルミセンズ合同会社</span></a>
-  <nav><a href="./#work">お手伝いできること</a><a href="./#price">進め方と料金</a><a href="./#works">これまでの領域</a><a href="./#company">代表より</a><a href="./#faq">よくある質問</a><a class="navcta" href="./#contact">無料相談</a></nav>
+  <nav><a href="./#work"><span>お手伝いできること</span><small>Service</small></a><a href="./#price"><span>進め方と料金</span><small>Price</small></a><a href="./#works"><span>これまでの領域</span><small>Career</small></a><a href="./#company"><span>代表より</span><small>Message</small></a><a href="./#faq"><span>よくある質問</span><small>FAQ</small></a><a class="navcta" href="./#contact">無料相談</a></nav>
 </div></header>
 {body}
 <footer><div class="w"><span>© 2026 ルミセンズ合同会社</span><a href="privacy.html">個人情報の取り扱い</a></div></footer>
+<script>
+(function(){{if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var els=document.querySelectorAll('section .w, .facts .w');document.documentElement.classList.add('js');
+var io=new IntersectionObserver(function(es){{es.forEach(function(e){{if(e.isIntersecting){{e.target.classList.add('in');io.unobserve(e.target);}}}});}},{{rootMargin:'0px 0px -8% 0px'}});
+els.forEach(function(el){{el.classList.add('rv');io.observe(el);}});}})();
+</script>
 </body>
 </html>
 '''
@@ -34,16 +40,25 @@ INDEX = page("ルミセンズ合同会社", "毎日くり返す仕事を、人�
 <main>
 <div class="lead"><div class="w hero">
   <div>
-    <h1><span class="nb">毎日くり返す仕事を、</span><br><span class="nb">人が休んでも回る</span><span class="nb">仕組みに。</span></h1>
+    <p class="eyebrow">小さな会社の業務改善と AI・自動化</p>
+    <h1><span class="nb">毎日くり返す仕事を、</span><br><span class="nb">人が休んでも回る</span><em class="nb">仕組みに。</em></h1>
     <p>ルミセンズ合同会社は、小さな会社の業務を書き出して整え、AI とスプレッドシートで手作業を減らす会社です。大きなシステムは入れず、いまお使いの道具から始めます。</p>
-    <p class="cta"><a class="btn" href="mailto:{MAIL}?subject=%E7%84%A1%E6%96%99%E7%9B%B8%E8%AB%87%E3%81%AE%E3%81%94%E4%BE%9D%E9%A0%BC">無料相談（30分）を申し込む</a></p>
+    <p class="cta"><a class="btn" href="mailto:{MAIL}?subject=%E7%84%A1%E6%96%99%E7%9B%B8%E8%AB%87%E3%81%AE%E3%81%94%E4%BE%9D%E9%A0%BC">無料相談（30分）を申し込む</a><a class="tlink" href="#price">進め方と料金を見る</a></p>
     <p class="cta-note">お試し 10万円〜／月額 5万円〜（税別）</p>
   </div>
   <figure class="hero-fig"><img src="assets/flow.svg" alt="いまの流れ（人が書き写し、人が集計し、担当が休むと止まる）が、仕組みにした後（自動で表へ入り、毎朝の集計が届き、人は確認と判断だけ）に変わる図"></figure>
 </div></div>
 
+<div class="facts"><div class="w">
+  <dl>
+    <div><dt>問い合わせ数の削減</dt><dd><small>約</small>8<small>割</small></dd><p>大手エネルギー会社の問い合わせ窓口</p></div>
+    <div><dt>担当案件の最高落札額</dt><dd><small>約</small>6<small>億円</small></dd><p>官公庁・防衛関連の大型案件</p></div>
+    <div><dt>自社 EC の運営</dt><dd>7<small>か国</small></dd><p>手順書づくりと外注化、AI での自動化</p></div>
+  </dl>
+</div></div>
+
 <section><div class="w">
-  <h2>たとえば、こう変わります</h2>
+  <p class="en">Case</p><h2>たとえば、こう変わります</h2>
   <p class="sub">よくあるご相談を、例として並べました。どこから手を付けるかは、無料相談でいっしょに決めます。</p>
   <div class="ba">
     <div class="ba-h"><span>いま</span><span>仕組みにした後</span></div>
@@ -55,7 +70,7 @@ INDEX = page("ルミセンズ合同会社", "毎日くり返す仕事を、人�
 </div></section>
 
 <section id="work"><div class="w">
-  <h2>お手伝いできること</h2>
+  <p class="en">Service</p><h2>お手伝いできること</h2>
   <div class="svc">
     <div><h3>業務の整理と手順書づくり</h3><p>受発注・顧客対応・集計など、毎日くり返す仕事の流れを書き出し、手順と担当を決め直します。外注に出せる形まで整えます。</p></div>
     <div><h3>AI・自動化の導入</h3><p>生成 AI、スプレッドシート、GAS、各種 API を組み合わせて、転記や集計などの手作業を減らします。小さく試してから広げます。</p></div>
@@ -66,7 +81,7 @@ INDEX = page("ルミセンズ合同会社", "毎日くり返す仕事を、人�
 </div></section>
 
 <section id="price"><div class="w">
-  <h2>進め方と料金</h2>
+  <p class="en">Price</p><h2>進め方と料金</h2>
   <ol class="tl">
     <li><p class="tl-n">はじめに</p><h3>無料相談</h3><p class="tl-y">0円<small>30分</small></p><p>いまの仕事の流れと、困っていることをお聞きします。オンラインで行います。</p></li>
     <li><p class="tl-n">1か月</p><h3>お試し</h3><p class="tl-y">10万円〜</p><p>聞き取り（2回）→ 仕事の流れを図にする → 減らせる所の一覧 → そのうち1つを、実際に動く形にしてお渡しします。</p></li>
@@ -76,7 +91,7 @@ INDEX = page("ルミセンズ合同会社", "毎日くり返す仕事を、人�
 </div></section>
 
 <section id="works"><div class="w two">
-  <div><h2>これまでに<br class="pc">携わった領域</h2><p class="side">お客様の名前は伏せています。</p></div>
+  <div><p class="en">Career</p><h2>これまでに<br class="pc">携わった領域</h2><p class="side">お客様の名前は伏せています。</p></div>
   <ul class="wk">
     <li><span>官公庁・防衛関連</span>大手 SIer にて、大型案件の入札から納品・保守まで（最高落札額 約6億円）</li>
     <li><span>大手エネルギー会社</span>SAP 稼働後の問い合わせ窓口の統括。問い合わせを分類して FAQ を整え、問い合わせ数を約8割削減</li>
@@ -89,7 +104,7 @@ INDEX = page("ルミセンズ合同会社", "毎日くり返す仕事を、人�
 
 <section id="company"><div class="w two">
   <div>
-    <h2>代表より</h2>
+    <p class="en">Message</p><h2>代表より</h2>
     <p class="name">川口 凌矢<small>代表社員</small></p>
   </div>
   <div class="msg">
@@ -100,7 +115,7 @@ INDEX = page("ルミセンズ合同会社", "毎日くり返す仕事を、人�
 </div></section>
 
 <section id="faq"><div class="w two">
-  <div><h2>よくある質問</h2></div>
+  <div><p class="en">FAQ</p><h2>よくある質問</h2></div>
   <dl class="faq">
     <dt>小さい会社や個人事業でも頼めますか。</dt><dd>はい。1つの仕事から、小さく始められます。</dd>
     <dt>打合せはどのように行いますか。</dt><dd>オンラインが中心です。日時はご相談のうえ決めます。夕方以降や土曜日も承ります。</dd>
@@ -110,7 +125,7 @@ INDEX = page("ルミセンズ合同会社", "毎日くり返す仕事を、人�
 </div></section>
 
 <section><div class="w two">
-  <div><h2>お知らせ</h2></div>
+  <div><p class="en">News</p><h2>お知らせ</h2></div>
   <ul class="news">
     <li><time>2026.12.19</time>ホームページを公開しました。</li>
     <li><time>2026.12</time>ルミセンズ合同会社を設立しました。</li>
@@ -118,7 +133,7 @@ INDEX = page("ルミセンズ合同会社", "毎日くり返す仕事を、人�
 </div></section>
 
 <section><div class="w two">
-  <div><h2>会社概要</h2></div>
+  <div><p class="en">Company</p><h2>会社概要</h2></div>
   <dl class="co">
     <dt>商号</dt><dd>ルミセンズ合同会社（Lumiscends LLC）</dd>
     <dt>代表</dt><dd>川口 凌矢</dd>
@@ -129,7 +144,7 @@ INDEX = page("ルミセンズ合同会社", "毎日くり返す仕事を、人�
 </div></section>
 
 <section id="contact" class="contact"><div class="w">
-  <h2>まずは30分、いまの仕事の流れを<br class="pc">お聞かせください。</h2>
+  <p class="en">Contact</p><h2>まずは30分、いまの仕事の流れを<br class="pc">お聞かせください。</h2>
   <p>ご相談・お見積りはメールでお寄せください。会社名、お困りの仕事、ご希望の日時をお書きいただくと、話が早く進みます。</p>
   <p><a class="btn" href="mailto:{MAIL}?subject=%E7%84%A1%E6%96%99%E7%9B%B8%E8%AB%87%E3%81%AE%E3%81%94%E4%BE%9D%E9%A0%BC">無料相談を申し込む</a></p>
   <p class="mailtxt">{MAIL}</p>
